@@ -1,0 +1,230 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Prueba del motor 0.2",
+  "size": [
+    16,
+    8,
+    10
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        0,
+        9
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "line",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        1,
+        2
+      ],
+      "block": "minecraft:cobblestone_wall"
+    },
+    {
+      "op": "line",
+      "from": [
+        1,
+        1,
+        4
+      ],
+      "to": [
+        5,
+        1,
+        4
+      ],
+      "block": "minecraft:oak_fence"
+    },
+    {
+      "op": "line",
+      "from": [
+        1,
+        1,
+        6
+      ],
+      "to": [
+        5,
+        1,
+        6
+      ],
+      "block": "minecraft:red_stained_glass_pane"
+    },
+    {
+      "op": "line",
+      "from": [
+        7,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        1,
+        2
+      ],
+      "block": "minecraft:chest",
+      "properties": {
+        "facing": "north"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        10,
+        1,
+        2
+      ],
+      "block": "minecraft:red_wall_banner",
+      "properties": {
+        "facing": "north"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        10,
+        1,
+        3
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        12,
+        1,
+        2
+      ],
+      "block": "minecraft:blue_banner",
+      "properties": {
+        "rotation": "4"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        0,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        1,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "top",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        3,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "east",
+        "half": "top",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        5,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "south",
+        "half": "top",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        6,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        8
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "west",
+        "half": "top",
+        "shape": "straight"
+      }
+    }
+  ]
+}
