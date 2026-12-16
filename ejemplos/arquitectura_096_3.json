@@ -1,0 +1,199 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Roble orgánico",
+  "size": [
+    25,
+    23,
+    25
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        11,
+        0,
+        11
+      ],
+      "to": [
+        13,
+        3,
+        13
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        4,
+        12
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "line",
+      "from": [
+        12,
+        5,
+        12
+      ],
+      "to": [
+        6,
+        11,
+        12
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "x"
+      }
+    },
+    {
+      "op": "line",
+      "from": [
+        12,
+        7,
+        12
+      ],
+      "to": [
+        18,
+        13,
+        12
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "x"
+      }
+    },
+    {
+      "op": "line",
+      "from": [
+        12,
+        8,
+        12
+      ],
+      "to": [
+        12,
+        14,
+        6
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "z"
+      }
+    },
+    {
+      "op": "line",
+      "from": [
+        12,
+        9,
+        12
+      ],
+      "to": [
+        12,
+        15,
+        18
+      ],
+      "block": "minecraft:oak_log",
+      "properties": {
+        "axis": "z"
+      }
+    },
+    {
+      "op": "shape",
+      "at": [
+        2,
+        10,
+        8
+      ],
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "shape": "sphere",
+      "hollow": true,
+      "thickness": 1,
+      "block": "minecraft:oak_leaves"
+    },
+    {
+      "op": "shape",
+      "at": [
+        14,
+        12,
+        8
+      ],
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "shape": "sphere",
+      "hollow": true,
+      "thickness": 1,
+      "block": "minecraft:oak_leaves"
+    },
+    {
+      "op": "shape",
+      "at": [
+        8,
+        13,
+        2
+      ],
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "shape": "sphere",
+      "hollow": true,
+      "thickness": 1,
+      "block": "minecraft:oak_leaves"
+    },
+    {
+      "op": "shape",
+      "at": [
+        8,
+        14,
+        14
+      ],
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "shape": "sphere",
+      "hollow": true,
+      "thickness": 1,
+      "block": "minecraft:oak_leaves"
+    },
+    {
+      "op": "shape",
+      "at": [
+        7,
+        15,
+        7
+      ],
+      "size": [
+        11,
+        8,
+        11
+      ],
+      "shape": "sphere",
+      "hollow": true,
+      "thickness": 1,
+      "block": "minecraft:oak_leaves"
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Puerta monumental",
+  "size": [
+    25,
+    17,
+    9
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        24,
+        0,
+        7
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        22,
+        11,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "erase",
+      "from": [
+        8,
+        1,
+        2
+      ],
+      "to": [
+        16,
+        6,
+        6
+      ]
+    },
+    {
+      "op": "erase",
+      "from": [
+        9,
+        7,
+        2
+      ],
+      "to": [
+        15,
+        7,
+        6
+      ]
+    },
+    {
+      "op": "erase",
+      "from": [
+        10,
+        8,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        6
+      ]
+    },
+    {
+      "op": "erase",
+      "from": [
+        11,
+        9,
+        2
+      ],
+      "to": [
+        13,
+        9,
+        6
+      ]
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        9,
+        1
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        3,
+        1,
+        1
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        3,
+        10,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        7
+      ],
+      "to": [
+        2,
+        9,
+        7
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        7
+      ],
+      "to": [
+        3,
+        1,
+        7
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        10,
+        7
+      ],
+      "to": [
+        3,
+        10,
+        7
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        1,
+        1
+      ],
+      "to": [
+        6,
+        9,
+        1
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        1,
+        1
+      ],
+      "to": [
+        7,
+        1,
+        1
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        10,
+        1
+      ],
+      "to": [
+        7,
+        10,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        1,
+        7
+      ],
+      "to": [
+        6,
+        9,
+        7
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        1,
+        7
+      ],
+      "to": [
+        7,
+        1,
+        7
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        10,
+        7
+      ],
+      "to": [
+        7,
+        10,
+        7
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        1,
+        1
+      ],
+      "to": [
+        18,
+        9,
+        1
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        1,
+        1
+      ],
+      "to": [
+        19,
+        1,
+        1
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        10,
+        1
+      ],
+      "to": [
+        19,
+        10,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        1,
+        7
+      ],
+      "to": [
+        18,
+        9,
+        7
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        1,
+        7
+      ],
+      "to": [
+        19,
+        1,
+        7
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        10,
+        7
+      ],
+      "to": [
+        19,
+        10,
+        7
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        1,
+        1
+      ],
+      "to": [
+        22,
+        9,
+        1
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        21,
+        1,
+        1
+      ],
+      "to": [
+        23,
+        1,
+        1
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        21,
+        10,
+        1
+      ],
+      "to": [
+        23,
+        10,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        1,
+        7
+      ],
+      "to": [
+        22,
+        9,
+        7
+      ],
+      "block": "minecraft:quartz_pillar",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        21,
+        1,
+        7
+      ],
+      "to": [
+        23,
+        1,
+        7
+      ],
+      "block": "minecraft:chiseled_quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        21,
+        10,
+        7
+      ],
+      "to": [
+        23,
+        10,
+        7
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        11,
+        1
+      ],
+      "to": [
+        23,
+        11,
+        1
+      ],
+      "block": "minecraft:quartz_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "top",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        12,
+        1
+      ],
+      "to": [
+        23,
+        12,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        11,
+        7
+      ],
+      "to": [
+        23,
+        11,
+        7
+      ],
+      "block": "minecraft:quartz_stairs",
+      "properties": {
+        "facing": "south",
+        "half": "top",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        12,
+        7
+      ],
+      "to": [
+        23,
+        12,
+        7
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        12,
+        2
+      ],
+      "to": [
+        22,
+        12,
+        6
+      ],
+      "block": "minecraft:dark_oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        13,
+        2
+      ],
+      "to": [
+        3,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        13,
+        2
+      ],
+      "to": [
+        7,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        13,
+        2
+      ],
+      "to": [
+        11,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        14,
+        13,
+        2
+      ],
+      "to": [
+        15,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        13,
+        2
+      ],
+      "to": [
+        19,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        13,
+        2
+      ],
+      "to": [
+        23,
+        14,
+        6
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "block": "minecraft:stone_bricks",
+      "at": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:lantern",
+      "properties": {
+        "hanging": "false"
+      },
+      "at": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:stone_bricks",
+      "at": [
+        4,
+        2,
+        7
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:lantern",
+      "properties": {
+        "hanging": "false"
+      },
+      "at": [
+        4,
+        3,
+        7
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:stone_bricks",
+      "at": [
+        20,
+        2,
+        1
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:lantern",
+      "properties": {
+        "hanging": "false"
+      },
+      "at": [
+        20,
+        3,
+        1
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:stone_bricks",
+      "at": [
+        20,
+        2,
+        7
+      ]
+    },
+    {
+      "op": "set",
+      "block": "minecraft:lantern",
+      "properties": {
+        "hanging": "false"
+      },
+      "at": [
+        20,
+        3,
+        7
+      ]
+    }
+  ]
+}
