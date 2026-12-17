@@ -210,3 +210,8 @@ dialog{padding:21px;border-radius:16px;box-shadow:0 20px 70px #0006;border:1px s
 #matBar096{position:sticky;bottom:0;z-index:2}#materialsPanel .material-edit095>summary{font-size:11px}.float-panel .resize-panel{position:sticky;bottom:-12px;align-self:flex-end;flex-shrink:0;margin-top:-18px;right:0}
 /* 0.9.7 — guide support key, only visible in construction mode. */
 #guideSupportLegend097{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:6px 12px 6px 70px;background:var(--bg);font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);flex:none}#guideSupportLegend097[hidden],body.contemplation094 #guideSupportLegend097{display:none}#guideSupportLegend097>div{display:flex;align-items:center;gap:6px}#guideSupportLegend097 strong{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}#guideSupportLegend097 .swatch097{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff38}#guideSupportLegend097 button{margin-left:auto;padding:4px 8px;font-size:11px}#guideSupportLegend097[data-enabled="false"]>div{opacity:.65}@media(max-width:650px){#guideSupportLegend097{padding-left:8px;gap:6px 10px}}
+
+#supportHint097{flex:1 1 100%;color:var(--muted);font-size:11px} #guideSupportLegend097[data-enabled="false"] #supportHint097{opacity:1}
+
+/* 0.9.8 – Layer range control, independent of visual style. */
+#guideSupportLegend097 .guideSliceLabel098{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--text);font-weight:600;margin-left:auto}#guideSlice098{max-width:100%;padding:5px 8px;font-size:12px}#guideSupportLegend097 .guideSliceLabel098+button{margin-left:0}@media(max-width:650px){#guideSupportLegend097 .guideSliceLabel098{margin-left:0}}
