@@ -427,7 +427,9 @@ async function finishSelect08(e) {
       }
     }, 180);
   try {
+    const currentPicker = regionJob12;
     let next = await collectBlocks08(g);
+    if (currentPicker !== regionJob12) return;
     if (world !== w || w.grid !== grid) return;
     if (g.action === "add") {
       for (let i of next) prior.add(i);

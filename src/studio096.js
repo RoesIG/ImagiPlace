@@ -59,7 +59,7 @@ settingsDialog09 = function (tab = "appearance") {
     )
     .join(
       "",
-    )}</select></label><small>Los paneles y herramientas funcionan sin animaciones.</small><h3>Paso a paso y contornos</h3><label><input id="guideTheme096" type="checkbox" ${guidePrefs096.theme ? "checked" : ""}> Usar color de ImagiPlace</label><label class="field">Color personalizado <input type="color" id="guideColor096" value="${guideColor096()}"></label><label class="field">Intensidad de capa <span id="guideIntensityLabel096">${guidePrefs096.intensity}%</span><input id="guideIntensity096" type="range" min="15" max="85" value="${guidePrefs096.intensity}"></label><label class="field">Grosor de contornos <input id="guideEdge096" type="range" min="1" max="3" step=".2" value="${guidePrefs096.edge}"></label>`;
+    )}</select></label><small>Los paneles y herramientas funcionan sin animaciones.</small><h3>Paso a paso y contornos</h3><label><input id="guideTheme096" type="checkbox" ${guidePrefs096.theme ? "checked" : ""}> Usar color de ImagiPlace</label><label class="field">Color personalizado <input type="hidden" data-color12 id="guideColor096" value="${guideColor096()}"></label><label class="field">Intensidad de capa <span id="guideIntensityLabel096">${guidePrefs096.intensity}%</span><input id="guideIntensity096" type="range" min="15" max="85" value="${guidePrefs096.intensity}"></label><label class="field">Grosor de contornos <input id="guideEdge096" type="range" min="1" max="3" step=".2" value="${guidePrefs096.edge}"></label>`;
   body.append(el);
   $("motion096").onchange = (e) => {
     motion096 = e.target.value;

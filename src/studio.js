@@ -253,7 +253,7 @@ const meter100 = {
     const percentile = (q) =>
       a.length ? +a[Math.ceil(a.length * q) - 1].toFixed(2) : null;
     this.report = {
-      version: "1.1",
+      version: "1.2",
       visor: Object.fromEntries(
         Object.entries(display11).map(([k, n]) => [
           k,
@@ -922,10 +922,8 @@ $("buildings09").onclick = function (...args) {
         let ids = item.changes
           .map(([x, y, z]) => index(x, y, z))
           .filter((i) => i >= 0);
-        if (!ids.length) return;
-        setBlocks08(new Set(ids));
-        aiContextDialog09();
-        $("scopeAI09").dataset.building = item.id;
+        if (!ids.length && !item.farmIds?.length) return notice("Este registro no tiene posiciones editables.",true);
+        prepareBuilding12(item,ids);
       };
     };
     b.after(diff);

@@ -246,7 +246,7 @@ function registry100(ids = [...catalog.keys()]) {
     edition: "Minecraft Java",
     version: jarVersion.name,
     source:
-      "Estados admitidos por ImagiPlace 1.1. Las listas describen valores individuales. Valida las dependencias entre bloques por separado.",
+      "Estados admitidos por ImagiPlace 1.2. Las listas describen valores individuales. Valida las dependencias entre bloques por separado.",
     blocks: Object.fromEntries(
       [...new Set(ids)]
         .filter((id) => catalog.has(id))
@@ -392,7 +392,7 @@ function manual100(tab) {
   if (tab === "farm") return farmManual11();
   const advanced = tab !== "basic",
     patch = tab === "patch";
-  return `IMAGIPLACE 1.1   /   ${patch ? "MODIFICAR UN PROYECTO" : advanced ? "ARQUITECTURA" : "CREACIÓN RÁPIDA"}
+  return `IMAGIPLACE 1.2   /   ${patch ? "MODIFICAR UN PROYECTO" : advanced ? "ARQUITECTURA" : "CREACIÓN RÁPIDA"}
 Diseña para Minecraft Java 26.4. Devuelve un solo objeto JSON completo en un archivo .json o un bloque json limpio. Sin explicaciones, comentarios, comas finales, código, campos adicionales ni puntos suspensivos. Si tienes herramientas, comprueba y simula el resultado antes de entregarlo. No declares que lo probaste si no lo hiciste.
 
 Contrato
@@ -576,7 +576,7 @@ function farmExamples11() {
   return [iron, canal];
 }
 function farmManual11() {
-  return `IMAGIPLACE 1.1   /   GRANJAS   ·   Minecraft Java 26.4
+  return `IMAGIPLACE 1.2   /   GRANJAS   ·   Minecraft Java 26.4
 
 Prepara un plano construible para esta versión. Si el usuario juega en otra edición o versión, confirma primero las diferencias. Investiga las mecánicas concretas, la versión y la fecha de las fuentes. Distingue hechos verificados, supuestos de diseño y pruebas pendientes en farm.conditions. Si el usuario da un tutorial o vídeo, revísalo solo si puedes acceder al contenido. Pide fotogramas, transcripción y medidas que falten. Indica qué se dedujo, la marca temporal y las diferencias respecto del tutorial. ImagiPlace solo lee tu JSON.
 

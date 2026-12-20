@@ -303,12 +303,17 @@ async function saveCurrent() {
         try {
           store.put(saved, "project:" + saved.id);
           store.put(next, "projects");
+          if (linkedWrite12.has(owner)) store.put(linkedWrite12.get(owner), "pieces");
         } catch (err) {
           tx.abort();
           reject(err);
         }
       });
       projects = next;
+      if (linkedWrite12.has(owner)) {
+        pieces = linkedWrite12.get(owner);
+        linkedWrite12.delete(owner);
+      }
       if (sequence === latestWrite100 && project === owner && !savePending100)
         $("saveStatus").textContent = "Guardado local";
       if (sequence === latestWrite100) saveFailed100 = false;
@@ -345,6 +350,13 @@ async function openProject(p, initialMode = "edit") {
     if (farmView11.active) toggleFarm11(false);
     closeLayer11();
   }
+  // A cancelled write can reopen the previous variant while a mesh is waiting
+  // for its first tick. Invalidate it before changing the grid or the atlas.
+  // setMode will schedule a full mesh once the new palette is ready.
+  ++meshJob05;
+  meshRunning07 = false;
+  meshReady07 = false;
+  dirty07.clear();
   project = p;
   let v = p.variants[p.active];
   world = { ...structuredClone(v.data), counts: new Map() };
@@ -525,7 +537,7 @@ async function exportLitematic(exportWorld = world, exportProject = project) {
   C("Metadata", () => {
     S("Name", project.name);
     S("Author", "ImagiPlace");
-    S("Description", "ImagiPlace 1.1");
+    S("Description", "ImagiPlace 1.2");
     I("RegionCount", 1);
     I("TotalBlocks", world.total);
     I("TotalVolume", world.grid.length);

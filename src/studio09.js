@@ -205,7 +205,7 @@ function settingsDialog09(tab = "appearance") {
       )
       .join(
         "",
-      )}</div><label class="field">Personalizado <input type="color" id="customColor09" value="${appearance09.color}"></label><button id="resetTheme09">Restablecer apariencia</button>`;
+      )}</div><label class="field">Personalizado <input type="hidden" data-color12 id="customColor09" value="${appearance09.color}"></label><button id="resetTheme09">Restablecer apariencia</button>`;
     e.querySelectorAll("[data-mode09]").forEach(
       (b) =>
         (b.onclick = () => {

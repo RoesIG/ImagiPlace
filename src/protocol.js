@@ -377,6 +377,8 @@ function validateScope100(a, doc, w, pid, vid) {
     !a ||
     a.project !== pid ||
     a.variant !== vid ||
+    (a.origin && a.origin.join() !== w.min.join()) ||
+    (a.flow12 && !doc.contextId) ||
     a.size.join() != w.size.join()
   )
     throw Error(
@@ -417,6 +419,11 @@ function compileJob100(doc, base, a) {
               "]. Revisa las conexiones en el límite.",
           );
       }
+    if(base && a?.addOnly){
+      if(changes.some(([, , , prev])=>!isAir(prev.Name))) throw Error("Añadir conserva los bloques existentes. Revisa el parche o autoriza sustituciones en un encargo nuevo.");
+      const refs = new Map((w.farm?.entities||[]).map(e=>[e.id,e]));
+      for (const e of base.farm?.entities || []) if(JSON.stringify(refs.get(e.id))!==JSON.stringify(e)) throw Error("Añadir conserva las referencias existentes.");
+    }
     const totals = Kernel.tally(w.grid, w.palette.length);
     w.total = 0;
     w.counts = new Map();

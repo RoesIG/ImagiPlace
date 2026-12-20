@@ -264,6 +264,8 @@ backupInput06.onchange = async () => {
 const prefNames11 = [
   "imagi.appearance09",
   "imagi.bounds11",
+  "imagi.pointer12",
+  "imagi.colors12",
   "imagi.controls09",
   "imagi.favorites095",
   "imagi.guide096",

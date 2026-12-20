@@ -327,6 +327,7 @@ bindMenu093(
         active: modeSelect08.value === k,
       }),
     ),
+    opt093("Marcadores A y B","pin",()=>markerAction12()),
     opt093("Desde mapa", "mapSelect06", openMap06),
   ],
   true,
@@ -385,6 +386,7 @@ bindMenu093($("architect09"), "Transformar", () => [
   opt093("Reflejar Z", "surface", () => archAction093("mirrorZ09"), {
     disabled: !selection && !blockSelection08(),
   }),
+  opt093("Ampliar espacio", "all", ()=>expandPanel12()),
   opt093("Dimensiones", "settings", resizeDialog09),
   opt093("Comparar variantes", "guide", compareDialog09),
 ]);
@@ -755,14 +757,18 @@ $("correctAI092").onclick = aiHub093;
 $("aiContext").dataset.tip092 = "Inteligencia artificial";
 $("aiContext").setAttribute("aria-label", "Inteligencia artificial");
 bindMenu093($("aiContext"), "Inteligencia artificial", () => [
-  opt093("Importar / manuales", "generator", () => aiHub093()),
-  opt093("Exportar contexto", "download", () => {
+  opt093("Marcadores para IA", "pin", () => {const d=draft12();
+    startMarkers12(d.points,pts=>{
+      if(!pts)return;
+      d.points=pts;d.photo=false;d.allow=false;d.scope="markers";hub100()
+    },d.around?d.margin:0)}),
+  opt093("Preparar encargo", "download", () => hub100()),
+  opt093("Contexto técnico", "settings", () => {
     aiContextDialog09();
     aiBack093();
   }),
   opt093("Importar modificación", "edit", () => {
     aiImportDialog(true);
-    aiBack093();
   }),
 ]);
 // Reuse the same contextual convention on the home import tile, preserving project-file import.

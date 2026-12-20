@@ -277,13 +277,13 @@ function hub100(openText = false) {
   dialog(
     "Inteligencia artificial",
     `<section id="assistant100">
- <div id="drop100"><h3>Importar o pegar JSON</h3><p>${inside ? "Revisa el diseño o los cambios de esta variante." : "Arrastra un diseño .json o .txt para revisarlo antes de guardar."}</p>
- <div class="row"><button class="primary" id="open100">Abrir archivo</button><button id="paste100">Pegar JSON</button>${inside ? '<button id="scope100">Exportar contexto</button>' : ""}</div></div>
+ <div id="drop100"><h3>Importar o pegar JSON</h3><p>${inside ? "Revisa un parche para la variante activa." : "Arrastra un diseño .json o .txt para revisarlo antes de guardar."}</p>
+ <div class="row"><button class="primary" id="open100">Abrir archivo</button><button id="paste100">Pegar JSON</button>${inside ? '<button id="scope100">Opciones técnicas</button>' : ""}</div></div>
  <section id="validator100" hidden><label class="field">Respuesta de tu IA<textarea id="aiText" placeholder="Pega aquí un único JSON completo" spellcheck="false"></textarea></label>
  ${inside ? '<label id="legacy100" hidden><input type="checkbox" id="allow100"> Autorizo este parche v1 sin identificador en el alcance indicado</label><p id="bound100"></p>' : ""}
  <div class="row"><button class="primary" id="validate100">Validar y previsualizar</button><button id="abort100" hidden>Cancelar</button><small id="result100" role="status"></small></div>
  <section id="issues100" hidden></section><section id="review100"></section></section>
- <div id="prepare100"><div class="row tabs100"><button data-tab="basic">Básica</button><button data-tab="advanced">Avanzada</button><button data-tab="farm">Granjas</button>${inside ? '<button data-tab="patch">En este proyecto</button>' : ""}</div>
+ <div id="prepare100"><div class="row tabs100"><button data-tab="basic">Básica</button><button data-tab="advanced">Avanzada</button><button data-tab="farm">Granjas</button></div>
  <h3>Prepara tu encargo</h3><label class="field"><span id="ask100"></span><textarea id="brief100" placeholder="Una torre de cuarzo con escalera interior y entrada al norte."></textarea></label>
  <div class="cols100"><label class="field">Dimensiones<input id="size100" placeholder="Ancho × alto × largo"></label><label class="field">Materiales<input id="palette100" placeholder="Bloques preferidos"></label></div>
  <details><summary>Estilo, accesos y terreno</summary><div class="cols100"><label class="field">Estilo y detalle<input id="detail100"></label><label class="field">Base y entradas<input id="entry100"></label><label class="field">Simetría y orientación<input id="direction100"></label></div></details>
@@ -295,7 +295,7 @@ function hub100(openText = false) {
     review = $("review100"),
     msg = $("result100"),
     issues = $("issues100");
-  let tab = inside ? "patch" : "basic";
+  let tab = "basic";
   function showInput() {
     $("validator100").hidden = false;
     $("prepare100").hidden = true;
@@ -370,6 +370,7 @@ function hub100(openText = false) {
       const d = parseAIDesign(txt.value),
         patch = d?.format === "imagiplace-patch",
         a = patch ? authFor100(d, $("allow100")?.checked) : null;
+      if (inside && !patch && (!correction100() || world.size.join()!==d.size?.join() || project.variants[project.active].aiAuthorization)) throw Error("Aquí se espera un imagiplace-patch con la autorización de esta variante. Para un diseño independiente usa Inicio.");
       const key = active100()
         ? [project.id, project.active, fingerprint100(world)].join("/")
         : null;
@@ -417,7 +418,7 @@ function hub100(openText = false) {
  <p>${esc(diagnosis.out.join(" "))}</p><div class="row"><button id="copyReview100">Copiar diagnóstico para mi IA</button><button id="return100">Volver al JSON</button></div>
  <details><summary>Ver comprobaciones de geometría</summary><pre>${esc(warn.join("\n"))}</pre><small>Son estimaciones de la estructura resultante. No simulan el juego.</small></details>
  ${patch && (counts[1] + counts[2] || farmDelta11(world.farm, w.farm).some(([a]) => a)) ? '<label><input type="checkbox" id="destructive100"> Autorizo reemplazar ' + fmt(counts[1]) + " y eliminar " + fmt(counts[2]) + " bloques y aplicar los cambios de referencias indicados en la nueva variante.</label>" : ""}
- <div class="row"><button id="accept100" class="primary">${patch ? "Crear variante y registro" : "Crear proyecto"}</button>${!patch && correction100() ? '<button id="correct100">Corregir en nueva variante</button>' : ""}<button id="cancelReview100">Descartar</button></div>`;
+ <div class="row"><button id="accept100" class="primary">${patch ? "Crear variante y registro" : inside ? "Corregir en nueva variante" : "Crear proyecto"}</button><button id="cancelReview100">Descartar</button></div>`;
       preview100($("projection100"), w, changes);
       if ($("module100"))
         $("module100").onchange = async (e) => {
@@ -511,7 +512,7 @@ function hub100(openText = false) {
         await busy("Guardando diseño…", async () => {
           if (owner) await saveCurrent();
           try {
-            if (!patch && !correct) {
+            if (!patch && !correct && !owner) {
               await createProject(d.name, w);
               return;
             }
@@ -560,7 +561,7 @@ function hub100(openText = false) {
           }
         });
       }
-      $("accept100").onclick = () => commit();
+      $("accept100").onclick = () => commit(inside && !patch);
       if ($("correct100")) $("correct100").onclick = () => commit(true);
       review.scrollIntoView({ block: "start" });
     } catch (e) {
@@ -610,6 +611,11 @@ function hub100(openText = false) {
       aiContextDialog09();
       aiBack093();
     };
+  if (inside) {
+    prepareBrief12();
+    if (openText) showInput();
+    return;
+  }
   function switchTab() {
     for (let b of document.querySelectorAll("[data-tab]"))
       if (b.closest("#assistant100")) {
