@@ -21,11 +21,16 @@ let shapeMemory094 = readPref09("imagi.shapes094", {}) || {},
   shapeExpanded094 = true;
 if (!Object.hasOwn(shapes094, lastShape094)) lastShape094 = "circle";
 const baseShapePoints094 = shapePoints;
+function shapeConfig121(g) {
+  if (!g.localSize) return g;
+  const cfg = { ...g, size: g.localSize, localSize: null };
+  return cfg.shape === "circle" && cfg.hollow
+    ? { ...cfg, shape: "ring", hollow: false, thickness: 1 }
+    : cfg;
+}
 shapePoints = function (g) {
   if (!g?.localSize) return baseShapePoints094(g);
-  let cfg = { ...g, size: g.localSize, localSize: null };
-  if (cfg.shape === "circle" && cfg.hollow)
-    cfg = { ...cfg, shape: "ring", hollow: false, thickness: 1 };
+  let cfg = shapeConfig121(g);
   let pts = baseShapePoints094(cfg);
   return g.axis === "x"
     ? pts.map(([x, y, z]) => [y, x, z])
@@ -33,6 +38,88 @@ shapePoints = function (g) {
       ? pts.map(([x, y, z]) => [x, z, y])
       : pts;
 };
+// Evaluate the original solid/shell before clipping. The large-shape cache is
+// a single byte per local cell (up to 1 MB), never a list of exterior triples.
+let stencil121 = null;
+const detailedShape121 = 15000;
+function shapeStencil121(g) {
+  const key = JSON.stringify([
+    g.shape,
+    g.size,
+    g.localSize,
+    g.axis,
+    g.hollow,
+    g.thickness,
+    !!Kernel.wasm,
+  ]);
+  if (stencil121?.key === key) return stencil121;
+  const [w, h, d] = g.size,
+    volume = w * h * d;
+  if (!validShape094(g)) throw Error("Dimensiones de figura inválidas");
+  if (volume <= detailedShape121) {
+    const points = shapePoints(g);
+    return (stencil121 = { key, points, total: points.length });
+  }
+  const mask = new Uint8Array(volume);
+  let total = 0;
+  baseShapePoints094(shapeConfig121(g), (x, y, z) => {
+    if (g.localSize && g.axis === "x") [x, y] = [y, x];
+    else if (g.localSize && g.axis === "z") [y, z] = [z, y];
+    mask[x + w * (z + d * y)] = 1;
+    total++;
+  });
+  return (stencil121 = { key, mask, total });
+}
+function visitShape121(g, p, visit, exterior) {
+  const [W, H, D] = world.size,
+    [x0, y0, z0] = p,
+    [w, h, d] = g.size;
+  const si = shapeStencil121(g);
+  const report = {
+    valid: 0,
+    outside: si.total,
+    locked: 0,
+    replacing: 0,
+    large: !!si.mask,
+  };
+  const addCell = (x, y, z) => {
+    const i = x + W * (z + D * y);
+    report.outside--;
+    if (protectedIndex05(world, i)) {
+      report.locked++;
+      return;
+    }
+    report.valid++;
+    if (world.grid[i] && !isAir(world.palette[world.grid[i]].Name))
+      report.replacing++;
+    visit?.(i, x, y, z);
+  };
+  if (si.points) {
+    for (const [a, b, c] of si.points) {
+      const x = x0 + a,
+        y = y0 + b,
+        z = z0 + c;
+      if (x < 0 || x >= W || y < 0 || y >= H || z < 0 || z >= D)
+        exterior?.(x, y, z);
+      else addCell(x, y, z);
+    }
+  } else {
+    const l = Math.max(0, -x0),
+      r = Math.min(w, W - x0),
+      f = Math.max(0, -z0),
+      b = Math.min(d, D - z0),
+      u = Math.max(0, -y0),
+      v = Math.min(h, H - y0);
+    if (l >= r || f >= b || u >= v) return report;
+    for (let y = u; y < v; y++)
+      for (let z = f; z < b; z++) {
+        const base = w * (z + d * y);
+        for (let x = l; x < r; x++)
+          if (si.mask[base + x]) addCell(x + x0, y + y0, z + z0);
+      }
+  }
+  return report;
+}
 function validShape094(g) {
   return (
     !!g &&
@@ -582,6 +669,8 @@ shapeHud094 = function () {
   hud094base();
   let hud = $("shapeHud094");
   if (hud.hidden) return;
+  // A rebuilt HUD must also display the current clipping counts.
+  if (shapePreview121) showShapeCount121(shapePreview121);
   let row = document.createElement("div");
   row.className = "shape-lock094";
   if (shapeAnchor094) {
@@ -597,9 +686,7 @@ shapeHud094 = function () {
       let anchor = shapeAnchor094?.slice();
       if (!anchor) return;
       try {
-        if (shapePoints(generated).some((p) => index(...add(p, anchor)) < 0))
-          return notice("La figura no cabe en el espacio", true);
-        await edit094({ place: anchor });
+        if (!(await edit094({ place: anchor }))) return;
         releaseShape094();
         shapeHud094();
       } catch (e) {

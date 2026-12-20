@@ -747,9 +747,7 @@ function buildingsDialog09() {
     busy("Registrando selección…", async () => {
       let name = prompt("Nombre de la construcción", "Construcción");
       if (!name?.trim()) return;
-      let cells = blockSelection08()
-          ? [...blockSet08]
-          : boxIndices(...selection),
+      let cells = selectedCells121(),
         changes = [];
       for (let i of cells) {
         let st = world.palette[world.grid[i]];
@@ -1167,7 +1165,7 @@ function pieceFromSelection09() {
   if (!selection && !blockSelection08()) return null;
   let [lo, hi] = selection || selectionBounds08(),
     blocks = [];
-  for (let i of blockSelection08() ? blockSet08 : boxIndices(...selection)) {
+  for (let i of selectedCells121()) {
     let st = world.palette[world.grid[i]];
     if (!isAir(st.Name))
       blocks.push([...coords(i).map((v, k) => v - lo[k]), structuredClone(st)]);

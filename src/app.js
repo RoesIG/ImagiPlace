@@ -975,18 +975,24 @@ async function editAt(hit) {
       return;
     }
     if (!activeBlock) return notice("Selecciona un bloque", true);
+    if (tool === "generator") {
+      const indices = [];
+      const result = visitShape121(generated, p, (i) => indices.push(i));
+      if (!indices.length) {
+        notice(
+          result.locked
+            ? "Solo hay bloques protegidos"
+            : "La figura queda fuera del proyecto",
+        );
+        return false;
+      }
+      const id = await stateId(structuredClone(activeBlock));
+      await applyChanges(indices.map((i) => [i, id]));
+      return true;
+    }
     let id = await stateId(structuredClone(activeBlock));
     if (tool === "place") {
       await applyChanges([[index(...p), id]]);
-      return;
-    }
-    if (tool === "generator") {
-      let indices = shapePoints(generated).map((q) =>
-        index(...q.map((v, i) => v + p[i])),
-      );
-      if (indices.some((i) => i < 0))
-        return notice("La forma no cabe en el espacio delimitado", true);
-      await applyChanges(indices.map((i) => [i, id]));
       return;
     }
     if (!first) {
@@ -1038,13 +1044,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 document.addEventListener("keyup", (e) => (shiftHeld = e.shiftKey));
-function shapePoints(g) {
+function shapePoints(g, visit) {
   if (
     Kernel.wasm &&
     g.size.every((n) => Number.isInteger(n) && n > 0) &&
     g.size.reduce((a, b) => a * b, 1) <= 1000000
   )
-    return Kernel.shapes(g);
+    return Kernel.shapes(g, visit);
   let [w, h, d] = g.size,
     inside = (x, y, z) => {
       if (x < 0 || y < 0 || z < 0 || x >= w || y >= h || z >= d) return false;
@@ -1090,8 +1096,10 @@ function shapePoints(g) {
               Object.values(directions).some(
                 ([a, b, c]) => !inside(x + a, y + b, z + c),
               )))
-        )
-          r.push([x, y, z]);
+        ) {
+          if (visit) visit(x, y, z);
+          else r.push([x, y, z]);
+        }
   return r;
 }
 $("generator").onclick = () => {
@@ -1137,7 +1145,7 @@ $("generator").onclick = () => {
   };
 };
 function selectionIndices() {
-  return selection ? boxIndices(...selection) : world.grid.keys();
+  return selectedCells121();
 }
 function selectionDialog() {
   let size = selection[1].map((v, i) => v - selection[0][i] + 1);
@@ -1215,7 +1223,9 @@ $("massDelete").onclick = () => {
       [...selectedMaterials].filter((n) => world.counts.has(n)),
     ),
     edits = [];
-  for (let i of selectionIndices())
+  const candidates =
+    selection || blockSelection08() ? selectionIndices() : world.grid.keys();
+  for (let i of candidates)
     if (names.has(world.palette[world.grid[i]].Name)) edits.push([i, 0]);
   if (!edits.length) return notice("Selecciona materiales");
   dialog(
@@ -1463,7 +1473,7 @@ $("aiContext").onclick = () => {
 };
 $("help").onclick = () =>
   dialog(
-    "Ayuda · ImagiPlace 1.2",
+    "Ayuda · ImagiPlace 1.2.1",
     `<h3>Encargos para IA</h3><p>Desde Inicio, elige Básica, Avanzada o Granjas para crear un diseño. Dentro del editor, IA conserva el proyecto y la variante. Indica si quieres añadir, modificar o reparar. Elige la zona, describe la tarea y pulsa Preparar encargo para IA. Adjunta el ZIP a tu asistente externo. Pega su parche en el mismo proyecto, revisa las diferencias y confirma la variante nueva.</p>
     <h3>Espacio y selección</h3><p>Haz clic derecho en Selección y elige Marcadores A y B. Marca dos superficies y ajusta la altura de cada una. Puedes escribir coordenadas en el aire o cambiar a coordenadas de mundo. Esc cancela. Para añadir espacio, abre Transformar → Ampliar espacio y crea una variante. Los encargos de otra variante requieren un contexto nuevo.</p>
     <h3>Apariencia</h3><p>En Ajustes → Apariencia puedes cambiar el tamaño de los cursores o desactivarlos. Abre una muestra de color para editar HEX, RGB, matiz y luminosidad. Aplica para conservar los favoritos. Esc descarta la edición.</p>

@@ -42,7 +42,14 @@ function closeMenu093(restore = false) {
     if (restore && a.isConnected) a.focus({ preventScroll: true });
   }
 }
-function showMenu093(e, anchor, title, options, radial = false) {
+function showMenu093(
+  e,
+  anchor,
+  title,
+  options,
+  radial = false,
+  selectionMenu = false,
+) {
   e?.preventDefault();
   e?.stopPropagation();
   if (menu093 && anchor === anchor093) {
@@ -55,6 +62,7 @@ function showMenu093(e, anchor, title, options, radial = false) {
   let m = document.createElement("div");
   m.id = "contextMenu093";
   m.className = "context-menu093" + (radial ? " radial093" : "");
+  if (selectionMenu) m.classList.add("selection-menu121");
   m.dataset.count = options.length;
   m.setAttribute("role", "menu");
   m.setAttribute("aria-label", title);
@@ -104,7 +112,7 @@ function showMenu093(e, anchor, title, options, radial = false) {
     x = ar.right + 12;
     y = ar.top - 12;
   }
-  let mr = m.getBoundingClientRect(),
+  let mr = { width: m.offsetWidth, height: m.offsetHeight },
     vw = document.documentElement.clientWidth,
     vh = window.innerHeight;
   if (x + mr.width > vw - 8) x = Math.max(8, x - mr.width - 8);
@@ -155,7 +163,8 @@ document.addEventListener(
     if (
       menu093 &&
       !menu093.contains(e.target) &&
-      !anchor093?.contains(e.target)
+      (!anchor093?.contains(e.target) ||
+        (anchor093 === canvas && e.button !== 2))
     )
       closeMenu093();
   },
@@ -282,7 +291,9 @@ setTool = function (t) {
   setTool093base(t);
   if (t === "select") {
     $("toolOptions").querySelector("small").textContent =
-      "Arrastra para seleccionar. Clic derecho en Selección para cambiar el modo. Mayús suma; Ctrl + Mayús resta.";
+      modeSelect08.value === "region"
+        ? "Arrastra entre dos celdas. Usa A y B para ajustar la altura. Clic derecho para acciones."
+        : "Arrastra para seleccionar. Clic derecho en Selección para cambiar el modo. Mayús suma y Ctrl + Mayús resta.";
     lastSelection093 = modeSelect08.value;
   }
   syncTool093();
@@ -327,7 +338,7 @@ bindMenu093(
         active: modeSelect08.value === k,
       }),
     ),
-    opt093("Marcadores A y B","pin",()=>markerAction12()),
+    opt093("Marcadores A y B", "pin", () => markerAction12()),
     opt093("Desde mapa", "mapSelect06", openMap06),
   ],
   true,
@@ -386,7 +397,7 @@ bindMenu093($("architect09"), "Transformar", () => [
   opt093("Reflejar Z", "surface", () => archAction093("mirrorZ09"), {
     disabled: !selection && !blockSelection08(),
   }),
-  opt093("Ampliar espacio", "all", ()=>expandPanel12()),
+  opt093("Ampliar espacio", "all", () => expandPanel12()),
   opt093("Dimensiones", "settings", resizeDialog09),
   opt093("Comparar variantes", "guide", compareDialog09),
 ]);
@@ -757,11 +768,21 @@ $("correctAI092").onclick = aiHub093;
 $("aiContext").dataset.tip092 = "Inteligencia artificial";
 $("aiContext").setAttribute("aria-label", "Inteligencia artificial");
 bindMenu093($("aiContext"), "Inteligencia artificial", () => [
-  opt093("Marcadores para IA", "pin", () => {const d=draft12();
-    startMarkers12(d.points,pts=>{
-      if(!pts)return;
-      d.points=pts;d.photo=false;d.allow=false;d.scope="markers";hub100()
-    },d.around?d.margin:0)}),
+  opt093("Marcadores para IA", "pin", () => {
+    const d = draft12();
+    startMarkers12(
+      d.points,
+      (pts) => {
+        if (!pts) return;
+        d.points = pts;
+        d.photo = false;
+        d.allow = false;
+        d.scope = "markers";
+        hub100();
+      },
+      d.around ? d.margin : 0,
+    );
+  }),
   opt093("Preparar encargo", "download", () => hub100()),
   opt093("Contexto técnico", "settings", () => {
     aiContextDialog09();

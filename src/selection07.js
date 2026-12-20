@@ -1,4 +1,4 @@
-// 0.7 — direct rectangular selection in the 3D viewport, with explicit depth.
+// Drag between two cells in project coordinates. Air between the endpoints is included.
 const box07 = document.createElement("div");
 box07.id = "dragBox07";
 box07.hidden = true;
@@ -25,56 +25,85 @@ function plane07(x, y, a, v) {
   let t = (v - o[a]) / d[a];
   return t < 0 ? null : add(o, mul(d, t));
 }
-function rectBounds07(g, x, y) {
-  let a = g.axis,
-    points = [
-      [g.x, g.y],
-      [g.x, y],
-      [x, g.y],
-      [x, y],
-    ].map(([x, y]) => plane07(x, y, a, g.plane));
-  if (points.some((p) => !p)) return null;
-  let lo = [],
-    hi = [];
-  for (let k = 0; k < 3; k++) {
-    if (k === a) {
-      lo[k] = 0;
-      hi[k] = world.size[k] - 1;
-      continue;
-    }
-    let min = Math.min(...points.map((p) => p[k])),
-      max = Math.max(...points.map((p) => p[k]));
-    if (max < 0 || min >= world.size[k]) return null;
-    lo[k] = Math.max(0, Math.floor(min));
-    hi[k] = Math.min(world.size[k] - 1, Math.floor(max));
+function regionCell07(x, y) {
+  const lo = +$("low").value,
+    hi = +$("high").value;
+  const hit = pick({ clientX: x, clientY: y }, null, false, false)?.hit;
+  if (hit) return hit;
+  // Empty space uses the visible floor. A ray parallel to the floor can
+  // still point at an air cell on the front face of a side elevation.
+  const { d } = ray07(x, y);
+  let axis = 1,
+    plane = lo;
+  if (Math.abs(d[axis]) < 1e-7) {
+    const b = View100.bounds(world, lo, hi);
+    axis = Math.abs(d[0]) > Math.abs(d[2]) ? 0 : 2;
+    plane = d[axis] > 0 ? b[axis] + 0.5 : b[axis + 3] + 0.5;
   }
-  lo[1] = Math.max(lo[1], +$("low").value);
-  hi[1] = Math.min(hi[1], +$("high").value);
-  return lo.some((v, k) => v > hi[k]) ? null : [lo, hi];
+  const p = plane07(x, y, axis, plane)?.map(Math.floor);
+  if (!p) return null;
+  if (axis === 1) p[1] = lo;
+  return index(...p) >= 0 && p[1] >= lo && p[1] <= hi && View100.inside(p)
+    ? p
+    : null;
+}
+function rectBounds07(g, x, y) {
+  const b = g.start && regionCell07(x, y);
+  if (!b) return null;
+  return [
+    g.start.map((v, k) => Math.min(v, b[k])),
+    g.start.map((v, k) => Math.max(v, b[k])),
+  ];
 }
 function endRegion07(cancel = false) {
-  if (!regionDrag07) return;
-  let g = regionDrag07;
+  const g = regionDrag07;
+  if (!g) return;
   regionDrag07 = null;
   drag = null;
   box07.hidden = true;
-  if (cancel) {
+  const same = g.grid === world?.grid;
+  if (cancel && same) {
     selection = g.previous;
     first = g.first;
-  } else if (!g.valid) {
-    selection = g.previous;
-    first = g.first;
-    notice(
-      "No se delimitó una región válida. Prueba la vista Superior o Frontal.",
-      true,
-    );
+  } else if (!g.valid || !same) {
+    selection = null;
+    first = null;
+    if (!cancel)
+      notice(
+        "Marca ambos extremos dentro del proyecto. Usa A y B para elegir altura.",
+        true,
+      );
   } else {
     first = null;
     notice("Región seleccionada · clic derecho para acciones");
-    selectionPanel06();
   }
-  redraw = true;
-  requestPreview();
+  regionCountKey08 = "";
+  if (same && mode === "edit") drawLines();
+  else selectionPanel06();
+}
+function startRegion07(e) {
+  e.preventDefault();
+  canvas.focus();
+  canvas.setPointerCapture(e.pointerId);
+  $("orientation").hidden = true;
+  const x = e.clientX,
+    y = e.clientY,
+    start = regionCell07(x, y);
+  regionDrag07 = {
+    start,
+    grid: world.grid,
+    previous: selection,
+    first,
+    valid: !!start,
+  };
+  selection = start ? [start.slice(), start.slice()] : null;
+  drag = { region: true };
+  hover = null;
+  first = null;
+  previewSerial++;
+  if (previewReady || shapePreview121) clearPreview();
+  box07.hidden = true;
+  drawLines();
 }
 canvas.onpointerdown = (e) => {
   if (
@@ -85,59 +114,37 @@ canvas.onpointerdown = (e) => {
     !massPreview05 &&
     !spaceHeld
   ) {
-    e.preventDefault();
-    canvas.focus();
-    canvas.setPointerCapture(e.pointerId);
-    $("orientation").hidden = true;
-    let { f } = basis(),
-      axis = f.map(Math.abs).indexOf(Math.max(...f.map(Math.abs))),
-      hit = pick(e)?.hit,
-      plane = hit
-        ? hit[axis] + 0.5
-        : Math.max(0.5, Math.min(world.size[axis] - 0.5, target[axis]));
-    regionDrag07 = {
-      x: e.clientX,
-      y: e.clientY,
-      axis,
-      plane,
-      previous: selection?.map((p) => p.slice()) || null,
-      first,
-      valid: false,
-    };
-    drag = { region: true };
-    hover = null;
-    first = null;
-    clearPreview();
-    box07.hidden = false;
-    box07.style.width = "0px";
-    box07.style.height = "0px";
+    startRegion07(e);
     return;
   }
   screenDown07(e);
 };
-canvas.onpointermove = (e) => {
-  if (!regionDrag07) return screenMove07(e);
+function updateRegion07(e) {
   let g = regionDrag07,
     r = canvas.getBoundingClientRect(),
     x = Math.max(r.left, Math.min(r.right, e.clientX)),
     y = Math.max(r.top, Math.min(r.bottom, e.clientY));
-  Object.assign(box07.style, {
-    left: Math.min(g.x, x) - r.left + "px",
-    top: Math.min(g.y, y) - r.top + "px",
-    width: Math.abs(x - g.x) + "px",
-    height: Math.abs(y - g.y) + "px",
-  });
   let b = rectBounds07(g, x, y);
-  g.valid = !!b && Math.hypot(x - g.x, y - g.y) >= 6;
-  if (g.valid) selection = b;
-  else selection = g.previous;
-  box07.classList.toggle("invalid", !g.valid);
-  redraw = true;
-  return;
+  // The screen-aligned rectangle is misleading at oblique angles.
+  // The 3D outline alone follows the two voxel endpoints.
+  g.valid = !!b;
+  selection = b;
+}
+canvas.onpointermove = (e) => {
+  if (!regionDrag07) return screenMove07(e);
+  updateRegion07(e);
+  // The outline is on an independent canvas. Leave the 3D buffers alone.
+  const g = regionDrag07;
+  if (g.drawing) return;
+  g.drawing = true;
+  requestAnimationFrame(() => {
+    g.drawing = false;
+    if (regionDrag07 === g && world?.grid === g.grid) drawLines();
+  });
 };
 canvas.onpointerup = (e) => {
   if (regionDrag07) {
-    canvas.onpointermove(e);
+    updateRegion07(e);
     endRegion07();
     return;
   }
@@ -151,6 +158,7 @@ window.addEventListener("blur", () => endRegion07(true));
 canvas.addEventListener(
   "wheel",
   (e) => {
+    if (menu093) return;
     if (regionDrag07) {
       e.stopImmediatePropagation();
       e.preventDefault();
@@ -158,87 +166,24 @@ canvas.addEventListener(
   },
   { capture: true, passive: false },
 );
-function position07(menu, ev) {
-  let r = canvas.getBoundingClientRect();
-  menu.style.left =
-    Math.max(
-      4,
-      Math.min(
-        r.width - menu.offsetWidth - 5,
-        ev ? ev.clientX - r.left - menu.offsetWidth / 2 : 85,
-      ),
-    ) + "px";
-  menu.style.top =
-    Math.max(
-      4,
-      Math.min(
-        r.height - menu.offsetHeight - 5,
-        ev ? ev.clientY - r.top - menu.offsetHeight / 2 : 20,
-      ),
-    ) + "px";
+// Iterate only the selected rows. Never allocate a list of all cells of a box.
+function* selectedCells121() {
+  if (blockSelection08()) {
+    yield* blockSet08;
+    return;
+  }
+  if (!selection) return;
+  const [a, b] = selection,
+    [W, , D] = world.size;
+  for (let y = a[1]; y <= b[1]; y++)
+    for (let z = a[2]; z <= b[2]; z++) {
+      const row = W * (z + D * y);
+      for (let i = row + a[0]; i <= row + b[0]; i++)
+        if (world.grid[i] && !isAir(world.palette[world.grid[i]].Name)) yield i;
+    }
 }
 function regionMenu07(ev) {
-  let menu = $("orientation");
-  orientationTicket++;
-  menu.classList.remove("compact-orient07");
-  menu.classList.add("region-menu07");
-  menu.replaceChildren();
-  let actions = [
-    [
-      "Borrar",
-      "×",
-      () =>
-        scopeDialog05(
-          "erase",
-          null,
-          selection.map((a) => a.slice()),
-        ),
-    ],
-    [
-      "Reemplazar",
-      "⇄",
-      () =>
-        scopeDialog05(
-          "replace",
-          null,
-          selection.map((a) => a.slice()),
-        ),
-    ],
-    ["Materiales", "▦", () => $("materialSel06").click()],
-    ["Ajustar", "⌗", () => openMap06()],
-    ["Más acciones", "◇", () => $("moreSel06").click()],
-    ["Deseleccionar", "⊘", () => $("clearSel06").click()],
-  ];
-  let grid = document.createElement("div");
-  grid.className = "region-wheel07";
-  let center = document.createElement("div");
-  center.className = "region-center07";
-  center.innerHTML =
-    "<strong>Región</strong><small>" +
-    selection[1].map((v, i) => v - selection[0][i] + 1).join(" × ") +
-    "</small>";
-  grid.append(center);
-  actions.forEach(([name, icon, fn], i) => {
-    let b = document.createElement("button");
-    b.className = "region-action07" + (i === 0 ? " danger-button" : "");
-    b.style.setProperty("--a", `${i * 60 - 90}deg`);
-    let symbol = document.createElement("b");
-    symbol.textContent = icon;
-    let label = document.createElement("span");
-    label.textContent = name;
-    b.append(symbol, label);
-    b.onclick = () => {
-      menu.hidden = true;
-      if (selection) fn();
-    };
-    grid.append(b);
-  });
-  menu.append(grid);
-  let small = document.createElement("small");
-  small.textContent = "Clic fuera o Esc para cerrar";
-  menu.append(small);
-  menu.hidden = false;
-  position07(menu, ev);
+  if (selection) selectionMenu121(ev, false);
 }
 canvas.oncontextmenu = (e) => {
   e.preventDefault();
@@ -252,6 +197,7 @@ document.addEventListener(
   (e) => {
     if (e.key !== "Escape" || $("dialog").open || !world || $("studio").hidden)
       return;
+    if (menu093) return;
     if (regionDrag07) {
       endRegion07(true);
       e.stopImmediatePropagation();
@@ -275,6 +221,7 @@ document.addEventListener(
 let originalMode07 = setMode;
 setMode = function (m) {
   endRegion07(true);
+  if (anchor093 === canvas) closeMenu093();
   originalMode07(m);
   if (m === "edit")
     $("viewHint").textContent =

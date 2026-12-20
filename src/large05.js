@@ -185,7 +185,7 @@ undoEdit = function (reverse = false) {
 };
 // Filter individual placement and deletion. For large region erase, avoid per-cell history and neighbour sets.
 const baseApply05 = applyChanges;
-applyChanges = async function (changes) {
+applyChanges = async function (changes, restrictToEdits = false) {
   if (massPreview05)
     return notice("Aplica o cancela la vista previa primero", true);
   let locked = 0;
@@ -197,7 +197,7 @@ applyChanges = async function (changes) {
       }
       return true;
     });
-  if (changes.length) await baseApply05(changes);
+  if (changes.length) await baseApply05(changes, restrictToEdits);
   if (locked) notice(fmt(locked) + " bloques protegidos, sin modificar");
 };
 const baseSelection05 = selectionDialog;
@@ -337,6 +337,14 @@ function readScope05() {
   let s = $("scope05").value,
     a = [0, 0, 0],
     b = world.size.map((v) => v - 1);
+  const locked = $("scope05").region121;
+  if (
+    locked &&
+    (locked.grid !== world.grid ||
+      locked.region !== selection ||
+      !["region", "both"].includes(s))
+  )
+    throw Error("La región ha cambiado. Vuelve a seleccionarla.");
   if (s === "layer" || s.startsWith("building-")) return scopeBounds11(s);
   if (s === "coords") return readBounds05("scopeCoord05");
   if (["region", "both"].includes(s)) {

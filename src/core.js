@@ -94,7 +94,7 @@ function createKernel100(forceJS = false) {
     }
     stats.compared += g.length;
   }
-  function shapes(g) {
+  function shapes(g, visit) {
     const kind = [
       "box",
       "circle",
@@ -119,7 +119,11 @@ function createKernel100(forceJS = false) {
       );
       for (let j = 0; j < n; j++) {
         let i = a[OUT + j];
-        res.push([i % w, Math.floor(i / (w * d)), Math.floor(i / w) % d]);
+        const x = i % w,
+          y = Math.floor(i / (w * d)),
+          z = Math.floor(i / w) % d;
+        if (visit) visit(x, y, z);
+        else res.push([x, y, z]);
       }
     }
     stats.shapes++;

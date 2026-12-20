@@ -104,7 +104,7 @@ function contextualManual12(tab, task = "add", replace = false) {
     base.split("Comprobación final")[0] +
     "\nUtiliza set, line, fill, erase o shape. Evita módulos si no hacen falta. Antes de responder comprueba la caja completa de cada operación, el terreno, los apoyos, los accesos y la orientación. Comprueba que las posiciones estén autorizadas incluso en una selección con huecos.";
   return [
-    "IMAGIPLACE 1.2   /   " +
+    "IMAGIPLACE 1.2.1   /   " +
       modes12[tab].toUpperCase() +
       " EN EL PROYECTO   ·   " +
       tasks12[task],

@@ -1426,3 +1426,23 @@ body.contemplation094 #compass100 {
 #brief12 #promptLabel12 textarea{margin:0}
 @media(max-width:640px){.exportBar12 {display:grid}}
 
+
+/* Keep selection actions in flow, including reduced-motion and short viewports. */
+.context-menu093.selection-menu121 {
+  width: 346px;
+  scrollbar-gutter: stable;
+}
+.selection-menu121 .context-grid093 button {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 39px;
+  padding: 7px 9px;
+  gap: 8px;
+}
+.selection-menu121 .context-grid093 button svg {width: 17px;height: 17px;}
+.selection-menu121 .context-grid093 button:disabled {opacity: .42;}
+@media (max-width:340px) {
+  .selection-menu121 .context-grid093 {grid-template-columns:1fr;}
+}
+#shapeInfo094 .discard121 {color:color-mix(in srgb, #fa565f 75%, var(--text));}

@@ -866,7 +866,15 @@ function drawLines() {
         p.map((v) => v + 1),
         "#eab25a",
       );
-  if (typeof displayBorder11 === "function" && displayBorder11()) {
+  if (
+    typeof displayBorder11 === "function" &&
+    displayBorder11() &&
+    !(
+      mode === "edit" &&
+      bounds11.show === "selection" &&
+      (selection || regionDrag07 || blockSelection08() || tool === "select")
+    )
+  ) {
     c.save();
     c.globalAlpha = bounds11.opacity / 100;
     if (mode === "guide")
@@ -881,6 +889,10 @@ function drawLines() {
         bounds11.width,
       );
     else {
+      if (selection || regionDrag07 || blockSelection08()) {
+        c.setLineDash([5, 5]);
+        c.globalAlpha *= 0.55;
+      }
       const a = View100.bounds(world, +$("low").value, +$("high").value);
       outline(
         a.slice(0, 3),
@@ -922,8 +934,21 @@ function drawLines() {
         let n = Number($("brushSize").value) || 3;
         b = p.map((v) => v + n - 1);
       }
-      if (tool === "generator" && generated)
+      if (tool === "generator" && generated) {
         b = p.map((v, i) => v + generated.size[i] - 1);
+        if (shapePreview121) {
+          if (shapePreview121.outside)
+            outline(
+              a,
+              b.map((v) => v + 1),
+              "#e97179",
+              1.35,
+            );
+          if (!shapePreview121.valid) return;
+          a = a.map((v) => Math.max(v, 0));
+          b = b.map((v, i) => Math.min(v, world.size[i] - 1));
+        }
+      }
       if (tool === "piece" && selectedPiece)
         b = p.map((v, i) => v + selectedPiece.size[i] - 1);
       outline(
@@ -1234,7 +1259,17 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 wakeFrame();
-function pick(ev, original = null, markLayer = false) {
+function pick(
+  ev,
+  original = null,
+  markLayer = false,
+  allowOverhang = tool === "generator" &&
+    mode === "edit" &&
+    !markLayer &&
+    !ev.ctrlKey &&
+    !regionJob12 &&
+    !farmView11.armed,
+) {
   if (!world) return null;
   let rect = canvas.getBoundingClientRect(),
     nx = ((ev.clientX - rect.left) / rect.width) * 2 - 1,
@@ -1243,19 +1278,34 @@ function pick(ev, original = null, markLayer = false) {
     [sx, sy] = viewScale(),
     o = ortho ? add(e, add(mul(r, nx / sx), mul(u, ny / sy))) : e,
     d = ortho ? f : norm(add(f, add(mul(r, nx / sx), mul(u, ny / sy))));
+  // Only the shape tool may start off-grid. Keep the original minimum corner.
+  const floorOutside = () => {
+    if (!allowOverhang || !generated || Math.abs(d[1]) < 1e-8) return null;
+    const t = -o[1] / d[1];
+    if (t < 0) return null;
+    const q = add(o, mul(d, t)).map(Math.floor);
+    q[1] = 0;
+    return q.every((v, k) => v < world.size[k] && v + generated.size[k] > 0)
+      ? { hit: null, place: q }
+      : null;
+  };
   let lo = 0,
+    entry = -1,
     hi = 1e5;
   for (let k = 0; k < 3; k++) {
     if (Math.abs(d[k]) < 1e-8) {
-      if (o[k] < 0 || o[k] >= world.size[k]) return null;
+      if (o[k] < 0 || o[k] >= world.size[k]) return floorOutside();
       continue;
     }
     let a = -o[k] / d[k],
       b = (world.size[k] - o[k]) / d[k];
-    lo = Math.max(lo, Math.min(a, b));
+    if (Math.min(a, b) > lo) {
+      lo = Math.min(a, b);
+      entry = k;
+    }
     hi = Math.min(hi, Math.max(a, b));
   }
-  if (hi < lo) return null;
+  if (hi < lo) return floorOutside();
   let p = add(o, mul(d, lo + 0.00001)).map(Math.floor),
     prev = null,
     t = lo;
@@ -1274,8 +1324,13 @@ function pick(ev, original = null, markLayer = false) {
         original?.get(i)?.[1] ?? guidePickId098(i, p[1], markLayer),
         p[1],
       )
-    )
+    ) {
+      if (!prev && allowOverhang && entry >= 0) {
+        prev = p.slice();
+        prev[entry] -= Math.sign(d[entry]);
+      }
       return { hit: p.slice(), place: prev };
+    }
     prev = p.slice();
     let times = p.map((v, k) =>
       Math.abs(d[k]) < 1e-9 ? Infinity : ((d[k] > 0 ? v + 1 : v) - o[k]) / d[k],
@@ -1290,7 +1345,7 @@ function pick(ev, original = null, markLayer = false) {
     q[1] = 0;
     if (index(...q) >= 0) return { hit: null, place: q };
   }
-  return null;
+  return floorOutside();
 }
 let spaceHeld = false;
 function keyboardField() {
@@ -1422,7 +1477,28 @@ let previewCollision = [],
   previewKey = "",
   previewPending = false,
   previewSerial = 0;
+let shapePreview121 = null;
+function showShapeCount121(info) {
+  const label = $("shapeInfo094");
+  if (label && (info.outside || info.locked || info.large)) {
+    label.dataset.clip = "true";
+    label.textContent = fmt(info.valid) + " dentro";
+    if (info.outside)
+      label.insertAdjacentHTML(
+        "beforeend",
+        '<span class="discard121"> · ' + fmt(info.outside) + " fuera</span>",
+      );
+    if (info.locked) label.append(" · " + fmt(info.locked) + " protegidos");
+  }
+}
+
 function clearPreview() {
+  if (shapePreview121 && $("shapeInfo094")?.dataset.clip) {
+    const label = $("shapeInfo094");
+    label.textContent = "Clic o arrastra para colocar · permanece activa";
+    delete label.dataset.clip;
+  }
+  shapePreview121 = null;
   previewCollision = [];
   if ($("previewStatus")) $("previewStatus").textContent = "";
   previewReady = false;
@@ -1482,7 +1558,7 @@ async function updatePreview(serial) {
   previewKey = key;
   clearPreview();
   let list = [],
-    status = "";
+    outsideShape = [];
   let st = structuredClone(activeBlock),
     w = world;
   if (tool === "piece" && selectedPiece) {
@@ -1508,11 +1584,30 @@ async function updatePreview(serial) {
       pts = boxIndices(lo, hi).map(coords);
     }
     if (tool === "generator" && generated) {
-      if (generated.size.reduce((a, b) => a * b, 1) > 15000) {
-        $("previewStatus").textContent = "Forma grande: vista de límites";
+      pts = [];
+      const large =
+        generated.size.reduce((a, b) => a * b, 1) > detailedShape121;
+      const info = visitShape121(
+        generated,
+        p,
+        large ? null : (_, x, y, z) => pts.push([x, y, z]),
+        (x, y, z) => outsideShape.push([x, y, z]),
+      );
+      shapePreview121 = { ...info, p };
+      const summary =
+        fmt(info.valid) +
+        " dentro" +
+        (info.outside ? " · " + fmt(info.outside) + " fuera" : "") +
+        (info.locked ? " · " + fmt(info.locked) + " protegidos" : "");
+      showShapeCount121(info);
+      if (large) {
+        $("previewStatus").textContent =
+          summary +
+          " · Vista de límites" +
+          (info.replacing ? " · " + fmt(info.replacing) + " reemplazos" : "");
+        redraw = true;
         return;
       }
-      pts = shapePoints(generated).map((q) => add(q, p));
     }
     list = pts.map((q) => [q, st]);
   }
@@ -1524,6 +1619,7 @@ async function updatePreview(serial) {
         size: w.size,
         grid: w.grid.slice(),
         palette: w.palette.slice(),
+        protected: w.protected,
       },
       ids = new Map(temp.palette.map((s, i) => [stateKey(s), i])),
       affected = new Set();
@@ -1605,6 +1701,35 @@ async function updatePreview(serial) {
       }
     }
   }
+  // Rejected cells are translucent red ghosts, excluded from collisions,
+  // neighbor normalization, the placement mask and all project data.
+  if (outsideShape.length) {
+    const m = await modelFor(st);
+    if (serial !== previewSerial || world !== w || !m) return;
+    const dropped = new Set(outsideShape.map((q) => q.join(",")));
+    for (const q of outsideShape)
+      for (const f of m.faces) {
+        if (m.opaque && f.dir && dropped.has(add(q, f.dir).join(","))) continue;
+        const tx = (f.t % max) * tile,
+          ty = Math.floor(f.t / max) * tile;
+        for (const k of [0, 1, 2, 0, 2, 3]) {
+          const v = f.ps[k],
+            u = f.uv[k];
+          arr.push(
+            q[0] + v[0],
+            q[1] + v[1],
+            q[2] + v[2],
+            (tx + 0.5 + (u[0] / 16) * (tile - 1)) / atlasSize,
+            (ty + 0.5 + (u[1] / 16) * (tile - 1)) / atlasSize,
+            1.35,
+            0.19,
+            0.23,
+            0.28,
+          );
+        }
+      }
+    outside = outsideShape.length;
+  }
   if (serial !== previewSerial || world !== w) return;
   uploadAtlas();
   previewBuffer ??= buffer();
@@ -1616,7 +1741,10 @@ async function updatePreview(serial) {
     fmt(list.length) +
     " en vista previa" +
     (collisions ? " · " + collisions + " reemplazos" : "") +
-    (outside ? " · " + outside + " fuera de límites" : "");
+    (outside ? " · " + outside + " fuera de límites" : "") +
+    (shapePreview121?.locked
+      ? " · " + shapePreview121.locked + " protegidos"
+      : "");
   redraw = true;
 }
 function drawPreview() {

@@ -261,7 +261,7 @@ async function guideSelection092() {
   if (recordingBuilding09) return notice("Finaliza el registro en curso", true);
   let name = prompt("Nombre del plano", "Construcción");
   if (!name?.trim()) return;
-  let cells = blockSelection08() ? [...blockSet08] : boxIndices(...selection),
+  let cells = selectedCells121(),
     changes = [];
   for (let i of cells) {
     let st = world.palette[world.grid[i]];
@@ -280,41 +280,6 @@ async function guideSelection092() {
   $("clearSel06").click();
   startGuide09(b);
 }
-function radialGuide092() {
-  let grid = $("orientation").querySelector(".region-wheel07");
-  if (!grid) return;
-  let old = grid.querySelector(".region-center07");
-  if (!old) return;
-  old.setAttribute("role", "button");
-  old.tabIndex = 0;
-  old.title = "Paso a paso de la selección";
-  old.classList.add("guide-center092");
-  old.insertAdjacentHTML(
-    "beforeend",
-    '<small class="guide-label092">▷ Paso a paso</small>',
-  );
-  let go = () => {
-    $("orientation").hidden = true;
-    busy("Preparando plano…", guideSelection092);
-  };
-  old.onclick = go;
-  old.onkeydown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      go();
-    }
-  };
-}
-const region092base = regionMenu07;
-regionMenu07 = function (e) {
-  region092base(e);
-  radialGuide092();
-};
-const block092base = blockMenu08;
-blockMenu08 = function (e) {
-  block092base(e);
-  radialGuide092();
-};
 // Full corrected AI design: explicit target, new revision within the same project.
 // Existing schematic terrain, protections and building references are never discarded silently.
 function correctionDialog092() {

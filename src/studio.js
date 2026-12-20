@@ -253,7 +253,7 @@ const meter100 = {
     const percentile = (q) =>
       a.length ? +a[Math.ceil(a.length * q) - 1].toFixed(2) : null;
     this.report = {
-      version: "1.2",
+      version: "1.2.1",
       visor: Object.fromEntries(
         Object.entries(display11).map(([k, n]) => [
           k,
@@ -854,7 +854,7 @@ function moveSelection100() {
         }
         clearBlocks08();
         selection = null;
-        await groupedFarm11(newFarm, () => apply09(edits));
+        await groupedFarm11(newFarm, () => apply09(edits, true));
         selectionPanel06();
       });
     };
@@ -871,33 +871,120 @@ $("architect09").onclick = () => {
   b.onclick = moveSelection100;
   $("rotatePiece09").before(b);
 };
-blockMenu08 = function (e) {
-  showMenu093(e, canvas, fmt(blockSet08.size) + " bloques seleccionados", [
-    opt093("Mover o copiar…", "move", moveSelection100),
-    opt093("Duplicar", "copy", () => exactPiece08(true)),
-    opt093("Transformar", "architect09", () => $("architect09").click()),
-    opt093("Aislar", "exterior", isolate100),
-    opt093("Crear pieza", "piecesBtn", () => exactPiece08(false)),
-    opt093("Paso a paso", "guide", () =>
-      busy("Preparando plano…", guideSelection092),
+// Keep the same two-column menu used by the other tools. The old radial
+// wheel relied on a transform that the global button style resets.
+function selectionMenu121(e, exact) {
+  if (!world || mode !== "edit" || massPreview05 || regionJob12) return;
+  const grid = world.grid,
+    mask = exact ? blockSet08 : null,
+    region = selection;
+  if (exact ? !blockSelection08() : !region) return;
+  selectionPanel06();
+  const count = exact ? mask.size : regionCount08;
+  const size = exact ? null : dim12(region);
+  const title = exact
+    ? fmt(count) + " bloques seleccionados"
+    : "Región · " +
+      size.join(" × ") +
+      " · " +
+      (count ? fmt(count) + " bloques" : "Solo aire");
+  const active = () =>
+    mode === "edit" &&
+    grid === world?.grid &&
+    !massPreview05 &&
+    (exact ? blockSelection08() && mask === blockSet08 : region === selection);
+  const hasRefs =
+    !count &&
+    !exact &&
+    world.farm?.entities?.some((ref) =>
+      inBounds09(ref.pos.map(Math.floor), region),
+    );
+  const opt = (label, icon, run, disabled = false, danger = false) =>
+    opt093(
+      label,
+      icon,
+      () => {
+        if (active()) run();
+        else notice("Cambió la selección. Vuelve a marcar la zona.", true);
+      },
+      { disabled, danger },
+    );
+  const scope = (kind) => {
+    if (exact) return scopeDialog05(kind);
+    // A shortcut on the selection can narrow the Y range, never widen it.
+    scopeDialog05(kind);
+    const sel = $("scope05");
+    if (!sel) return;
+    $("scopePoints12")?.remove();
+    sel.region121 = { grid, region };
+    for (const o of sel.options)
+      o.disabled = !["region", "both"].includes(o.value);
+    sel.value = "region";
+    sel.onchange();
+    $("fromY05").value = region[0][1];
+    $("toY05").value = region[1][1];
+  };
+  const list = [
+    opt("Mover o copiar…", "move", moveSelection100, !count),
+    opt("Extraer pieza", "piecesBtn", extractDialog091, !count && !hasRefs),
+    opt(
+      "Registrar construcción",
+      "buildings09",
+      () => {
+        $("buildings09").click();
+        $("fromSelection09")?.click();
+      },
+      !count || !!recordingBuilding09,
     ),
-    opt093("Materiales", "place", () => {
-      selectedMaterials = new Set(
-        [...blockSet08].map((i) => world.palette[world.grid[i]].Name),
-      );
-      getPref("materialsPanel").open = true;
-      restorePanelMode();
-      showPicked100.checked = true;
-      renderMaterials();
+    opt(
+      "Paso a paso",
+      "guide",
+      () => busy("Preparando plano…", guideSelection092),
+      !count || !!recordingBuilding09,
+    ),
+    opt("Reemplazar", "fill", () => scope("replace"), !count),
+    opt("Borrar", "erase", () => scope("erase"), !count, true),
+    opt(
+      "Materiales",
+      "place",
+      () => {
+        selectedMaterials = new Set(selectionCounts100().keys());
+        getPref("materialsPanel").open = true;
+        restorePanelMode();
+        showPicked100.checked = true;
+        renderMaterials();
+      },
+      !count,
+    ),
+    opt("Exportar selección", "download", exportRegion12),
+    opt("Contexto IA", "aiContext", () => {
+      draft12().scope = "selected";
+      hub100();
     }),
-    opt093("Reemplazar", "fill", () => scopeDialog05("replace")),
-    opt093("Borrar", "erase", () => scopeDialog05("erase"), { danger: true }),
-    opt093("Deseleccionar", "select", () => {
-      clearBlocks08();
-      selectionPanel06();
-    }),
-  ]);
-};
+    opt("Aislar", "exterior", isolate100, !count),
+    opt(
+      "Duplicar",
+      "copy",
+      () => {
+        if (exact) return exactPiece08(true);
+        selectedPiece = pieceFromSelection09();
+        $("clearSel06").click();
+        setTool("piece");
+        notice("Haz clic para insertar la copia");
+      },
+      !count,
+    ),
+    opt("Transformar", "architect09", () => $("architect09").click(), !count),
+  ];
+  if (!exact)
+    list.push(
+      opt("Ajustar A y B", "pin", markerAction12),
+      opt("Ajustar en mapa", "mapSelect06", openMap06),
+      opt("Proteger región", "region", regionsDialog05),
+    );
+  list.push(opt("Deseleccionar", "select", () => $("clearSel06").click()));
+  showMenu093(e, canvas, title, list, false, true);
+}
 const buildingMenu100 = $("buildings09").onclick;
 $("buildings09").onclick = function (...args) {
   buildingMenu100.apply(this, args);
@@ -922,8 +1009,9 @@ $("buildings09").onclick = function (...args) {
         let ids = item.changes
           .map(([x, y, z]) => index(x, y, z))
           .filter((i) => i >= 0);
-        if (!ids.length && !item.farmIds?.length) return notice("Este registro no tiene posiciones editables.",true);
-        prepareBuilding12(item,ids);
+        if (!ids.length && !item.farmIds?.length)
+          return notice("Este registro no tiene posiciones editables.", true);
+        prepareBuilding12(item, ids);
       };
     };
     b.after(diff);

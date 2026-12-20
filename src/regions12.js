@@ -79,9 +79,12 @@ function endRegion12(confirm, action) {
   const j = regionJob12;
   if (!j) return;
   if (j.type === "current") {
-    if (confirm && (selectDrag08 || selectBusy08))
+    if (confirm && (regionDrag07 || selectDrag08 || selectBusy08))
       return notice("Espera a que termine la selección.");
-    if (!confirm) cancelSelect08();
+    if (!confirm) {
+      endRegion07(true);
+      cancelSelect08();
+    }
   }
   if (
     confirm &&

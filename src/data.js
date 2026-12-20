@@ -83,7 +83,7 @@ function boxIndices(a, b) {
       }
   return r;
 }
-async function applyChanges(changes) {
+async function applyChanges(changes, restrictToEdits = false) {
   changes = [...new Map(changes).entries()].filter(
     ([i]) => i >= 0 && i < world.grid.length,
   );
@@ -113,6 +113,15 @@ async function applyChanges(changes) {
   let additional;
   try {
     additional = normalizeConnections(world, affectedNeighbors(edits));
+    // A move/copy may only rewrite the previewed source and destination cells.
+    if (restrictToEdits) {
+      const allowed = new Set(edits.map(([i]) => i));
+      additional = additional.filter(([i, previous]) => {
+        if (allowed.has(i)) return true;
+        world.grid[i] = previous;
+        return false;
+      });
+    }
   } catch (e) {
     for (const [i, id] of edits) world.grid[i] = id;
     world.palette.length = initial;
@@ -303,7 +312,8 @@ async function saveCurrent() {
         try {
           store.put(saved, "project:" + saved.id);
           store.put(next, "projects");
-          if (linkedWrite12.has(owner)) store.put(linkedWrite12.get(owner), "pieces");
+          if (linkedWrite12.has(owner))
+            store.put(linkedWrite12.get(owner), "pieces");
         } catch (err) {
           tx.abort();
           reject(err);
@@ -537,7 +547,7 @@ async function exportLitematic(exportWorld = world, exportProject = project) {
   C("Metadata", () => {
     S("Name", project.name);
     S("Author", "ImagiPlace");
-    S("Description", "ImagiPlace 1.2");
+    S("Description", "ImagiPlace 1.2.1");
     I("RegionCount", 1);
     I("TotalBlocks", world.total);
     I("TotalVolume", world.grid.length);

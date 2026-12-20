@@ -96,7 +96,7 @@ selectionPanel06 = function () {
     ].join(":");
   if (key !== regionCountKey08 && !regionDrag07) {
     regionCountKey08 = key;
-    regionCount08 = Kernel.countRegion(world, a, b);
+    regionCount08 = boxCount12(world, selection);
   }
   status08.textContent =
     b.map((v, i) => v - a[i] + 1).join(" × ") +
@@ -123,7 +123,7 @@ setTool = function (t) {
   priorTool08(t);
   if (t === "select") {
     $("toolOptions").innerHTML =
-      '<small>Arrastra para seleccionar. Cambia el modo arriba. Mayús suma; Ctrl + Mayús resta.</small><button class="wide" id="mapTool08">Región desde el mapa</button>';
+      '<small>Región usa las dos celdas del arrastre. En Visibles, Mayús suma y Ctrl + Mayús resta.</small><button class="wide" id="mapTool08">Región desde el mapa</button>';
     $("mapTool08").onclick = openMap06;
   }
 };
@@ -512,60 +512,7 @@ function exactPiece08(copy) {
   }
 }
 function blockMenu08(ev) {
-  let menu = $("orientation");
-  orientationTicket++;
-  menu.classList.remove("compact-orient07");
-  menu.classList.add("region-menu07");
-  menu.replaceChildren();
-  let actions = [
-    ["Borrar", "×", () => scopeDialog05("erase")],
-    ["Reemplazar", "⇄", () => scopeDialog05("replace")],
-    [
-      "Materiales",
-      "▦",
-      () => {
-        selectedMaterials = new Set(
-          [...blockSet08].map((i) => world.palette[world.grid[i]].Name),
-        );
-        $("materialSel06").click();
-        renderMaterials();
-        notice(
-          "Materiales de la selección · acciones limitadas a los bloques seleccionados",
-        );
-      },
-    ],
-    ["Duplicar", "⧉", () => exactPiece08(true)],
-    ["Guardar pieza", "◇", () => exactPiece08(false)],
-    ["Deseleccionar", "⊘", () => clearBlocks08()],
-  ];
-  let grid = document.createElement("div");
-  grid.className = "region-wheel07";
-  let center = document.createElement("div");
-  center.className = "region-center07";
-  center.innerHTML =
-    "<strong>Bloques</strong><small>" + fmt(blockSet08.size) + "</small>";
-  grid.append(center);
-  actions.forEach(([name, icon, fn], i) => {
-    let b = document.createElement("button");
-    b.className = "region-action07" + (i === 0 ? " danger-button" : "");
-    b.style.setProperty("--a", `${i * 60 - 90}deg`);
-    let sym = document.createElement("b");
-    sym.textContent = icon;
-    let text = document.createElement("span");
-    text.textContent = name;
-    b.append(sym, text);
-    b.onclick = () => {
-      menu.hidden = true;
-      if (blockSelection08()) fn();
-    };
-    grid.append(b);
-  });
-  menu.append(grid);
-  let small = document.createElement("small");
-  small.textContent = "Clic fuera o Esc para cerrar";
-  menu.append(small);
-  menu.hidden = false;
-  position07(menu, ev);
+  if (blockSelection08()) selectionMenu121(ev, true);
 }
 // Continuous stroke: input is sampled on movement, never on a stationary timer.
 function recordStroke08(edits) {
@@ -592,7 +539,12 @@ function enqueueStroke08(s, e) {
   if (s.tool === "generator")
     steps = Math.min(
       steps,
-      Math.max(1, Math.floor(100000 / Math.max(1, s.points.length))),
+      Math.max(
+        1,
+        Math.floor(
+          100000 / Math.max(1, s.shape?.size.reduce((a, b) => a * b, 1) || 1),
+        ),
+      ),
     );
   let r = canvas.getBoundingClientRect();
   for (let j = 1; j <= steps; j++) {
@@ -603,13 +555,12 @@ function enqueueStroke08(s, e) {
       p = ["place", "generator"].includes(s.tool) ? hit?.place : hit?.hit;
     if (!p) continue;
     let i = index(...p);
-    if (i < 0 || s.visited.has(i)) continue;
-    s.visited.add(i);
+    // Negative origins are distinct and can have a non-empty intersection.
+    const stamp = i >= 0 ? i : p.join(",");
+    if ((i < 0 && s.tool !== "generator") || s.visited.has(stamp)) continue;
+    s.visited.add(stamp);
     if (s.tool === "generator") {
-      if (!s.points.length) continue;
-      let cells = s.points.map((q) => index(...add(p, q)));
-      if (cells.some((i) => i < 0)) continue;
-      for (let q of cells) s.pending.add(q);
+      if (s.shape) visitShape121(s.shape, p, (q) => s.pending.add(q));
     } else if (s.tool === "eraseBox") {
       for (let q of boxIndices(
         p,
@@ -724,37 +675,8 @@ canvas.onpointerdown = (e) => {
       return;
     }
     if (selecting && modeSelect08.value === "region") {
-      clearBlocks08();
-      if (!e.ctrlKey && tool === "select") {
-        let { f } = basis(),
-          axis = f.map(Math.abs).indexOf(Math.max(...f.map(Math.abs))),
-          hit = pick(e)?.hit,
-          plane = hit
-            ? hit[axis] + 0.5
-            : Math.max(0.5, Math.min(world.size[axis] - 0.5, target[axis]));
-        e.preventDefault();
-        canvas.focus();
-        canvas.setPointerCapture(e.pointerId);
-        $("orientation").hidden = true;
-        regionDrag07 = {
-          x: e.clientX,
-          y: e.clientY,
-          axis,
-          plane,
-          previous: selection?.map((p) => p.slice()) || null,
-          first,
-          valid: false,
-        };
-        drag = { region: true };
-        hover = null;
-        first = null;
-        clearPreview();
-        box07.hidden = false;
-        box07.style.width = "0px";
-        box07.style.height = "0px";
-        return;
-      }
-      return down08(e);
+      if (blockSet08.size) clearBlocks08();
+      return startRegion07(e);
     }
     if (
       ["place", "erase", "eraseBox", "generator"].includes(tool) &&
@@ -776,7 +698,7 @@ canvas.onpointerdown = (e) => {
         block: ["place", "generator"].includes(tool)
           ? structuredClone(activeBlock)
           : null,
-        points: tool === "generator" && generated ? shapePoints(generated) : [],
+        shape: tool === "generator" ? generated : null,
         id: null,
         n:
           tool === "eraseBox"
@@ -851,6 +773,7 @@ window.addEventListener("blur", () => {
 document.addEventListener(
   "keydown",
   (e) => {
+    if (menu093) return;
     if (e.key === "Escape" && selectDrag08) {
       cancelSelect08();
       e.stopImmediatePropagation();
@@ -877,6 +800,7 @@ saveCurrent = async function () {
   return saveBase08();
 };
 canvas.addEventListener("lostpointercapture", () => {
+  if (regionDrag07) endRegion07(true);
   if (selectDrag08) cancelSelect08();
   if (stroke08 && !stroke08.closed) finishStroke08();
 });

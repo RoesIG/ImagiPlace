@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ImagiPlace · 1.2</title>
-    <link rel="stylesheet" href="style.css?v=120" />
-  <link rel="stylesheet" href="polish.css?v=120"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"></head>
+    <title>ImagiPlace · 1.2.1</title>
+    <link rel="stylesheet" href="style.css?v=121" />
+  <link rel="stylesheet" href="polish.css?v=121"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"></head>
   <body>
     <header>
       <a class="brand" id="brand"
         ><span class="logo">⬡</span> Imagi<span>Place</span
-        ><small>1.2</small></a
+        ><small>1.2.1</small></a
       >
       <div id="crumb"></div>
       <nav id="projectTabs" aria-label="Proyectos abiertos"></nav>
@@ -323,16 +323,16 @@
     </script>
     <script src="assets/pack.js"></script>
     <script src="assets/engine.js"></script>
-<script src="src/core.js?v=120"></script>
-<script src="src/codec.js?v=120"></script>
-    <script src="src/blocks.js?v=120"></script>
-    <script src="src/connections.js?v=120"></script>
-    <script src="src/data.js?v=120"></script>
+<script src="src/core.js?v=121"></script>
+<script src="src/codec.js?v=121"></script>
+    <script src="src/blocks.js?v=121"></script>
+    <script src="src/connections.js?v=121"></script>
+    <script src="src/data.js?v=121"></script>
     <script>
       // Static relative paths only. Keep classic scripts compatible with local-file origins.
-      const studioScripts = ["src/render.js?v=120", "src/app.js?v=120", "src/ai02.js?v=120", "src/ui02.js?v=120", "src/workspace03.js?v=120", "src/large05.js?v=120", "src/selection06.js?v=120", "src/backup06.js?v=120", "src/selection07.js?v=120", "src/editor08.js?v=120", "src/studio09.js?v=120", "src/context09.js?v=120", "src/pieces091.js?v=120", "src/visual092.js?v=120", "src/contextual093.js?v=120", "src/studio094.js?v=120", "assets/thumbs095.js", "src/studio095.js?v=120", "src/examples096.js?v=120", "src/studio096.js?v=120", "src/studio097.js?v=120", "src/farmData11.js?v=120","src/protocol.js?v=120", "src/manual.js?v=120", "src/assistant.js?v=120", "src/studio.js?v=120","src/tools11.js?v=120","src/water11.js?v=120","src/farmRender11.js?v=120","src/farm11.js?v=120","src/brief12.js?v=120","src/regions12.js?v=120","src/expand12.js?v=120","src/appearance12.js?v=120"];
+      const studioScripts = ["src/render.js?v=121", "src/app.js?v=121", "src/ai02.js?v=121", "src/ui02.js?v=121", "src/workspace03.js?v=121", "src/large05.js?v=121", "src/selection06.js?v=121", "src/backup06.js?v=121", "src/selection07.js?v=121", "src/editor08.js?v=121", "src/studio09.js?v=121", "src/context09.js?v=121", "src/pieces091.js?v=121", "src/visual092.js?v=121", "src/contextual093.js?v=121", "src/studio094.js?v=121", "assets/thumbs095.js", "src/studio095.js?v=121", "src/examples096.js?v=121", "src/studio096.js?v=121", "src/studio097.js?v=121", "src/farmData11.js?v=121","src/protocol.js?v=121", "src/manual.js?v=121", "src/assistant.js?v=121", "src/studio.js?v=121","src/tools11.js?v=121","src/water11.js?v=121","src/farmRender11.js?v=121","src/farm11.js?v=121","src/brief12.js?v=121","src/regions12.js?v=121","src/expand12.js?v=121","src/appearance12.js?v=121"];
       const has3D = !!$("view").getContext("webgl2",{alpha:false,antialias:true});
-      for(const path of has3D ? studioScripts : ["src/farmData11.js?v=120","src/recovery.js?v=120","src/backup06.js?v=120"]){
+      for(const path of has3D ? studioScripts : ["src/farmData11.js?v=121","src/recovery.js?v=121","src/backup06.js?v=121"]){
         const el = document.createElement("script");
         el.async=false;el.src=path;
         el.onerror=()=>{$("assetStatus").textContent="Falta "+path+". Extrae el ZIP completo."};
