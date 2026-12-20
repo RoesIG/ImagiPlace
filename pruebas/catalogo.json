@@ -1,0 +1,247 @@
+{
+  "catalogo": 1313,
+  "miniaturas": 1310,
+  "incidencias": {
+    "minecraft:barrier": "Símbolo de inventario en el visor",
+    "minecraft:conduit": "Modelo aproximado",
+    "minecraft:copper_golem_statue": "Modelo aproximado",
+    "minecraft:creeper_head": "Modelo aproximado",
+    "minecraft:creeper_wall_head": "Modelo aproximado",
+    "minecraft:decorated_pot": "Modelo aproximado",
+    "minecraft:dragon_head": "Modelo aproximado",
+    "minecraft:dragon_wall_head": "Modelo aproximado",
+    "minecraft:end_gateway": "Modelo aproximado",
+    "minecraft:end_portal": "Modelo aproximado",
+    "minecraft:exposed_copper_golem_statue": "Modelo aproximado",
+    "minecraft:light": "Símbolo de inventario en el visor",
+    "minecraft:moving_piston": "Modelo aproximado",
+    "minecraft:oxidized_copper_golem_statue": "Modelo aproximado",
+    "minecraft:piglin_head": "Modelo aproximado",
+    "minecraft:piglin_wall_head": "Modelo aproximado",
+    "minecraft:player_head": "Modelo aproximado",
+    "minecraft:player_wall_head": "Modelo aproximado",
+    "minecraft:skeleton_skull": "Modelo aproximado",
+    "minecraft:skeleton_wall_skull": "Modelo aproximado",
+    "minecraft:structure_void": "Símbolo de inventario en el visor",
+    "minecraft:waxed_copper_golem_statue": "Modelo aproximado",
+    "minecraft:waxed_exposed_copper_golem_statue": "Modelo aproximado",
+    "minecraft:waxed_oxidized_copper_golem_statue": "Modelo aproximado",
+    "minecraft:waxed_weathered_copper_golem_statue": "Modelo aproximado",
+    "minecraft:weathered_copper_golem_statue": "Modelo aproximado",
+    "minecraft:wither_skeleton_skull": "Modelo aproximado",
+    "minecraft:wither_skeleton_wall_skull": "Modelo aproximado",
+    "minecraft:zombie_head": "Modelo aproximado",
+    "minecraft:zombie_wall_head": "Modelo aproximado"
+  },
+  "modelos": {
+    "stone": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": null
+    },
+    "stone_brick_stairs": {
+      "caras": 11,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      }
+    },
+    "quartz_slab": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "lever": {
+      "caras": 11,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "face": "floor",
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    "red_bed": {
+      "caras": 15,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "facing": "north",
+        "part": "foot",
+        "occupied": "false"
+      }
+    },
+    "oak_door": {
+      "caras": 5,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "facing": "north",
+        "half": "lower",
+        "hinge": "left",
+        "open": "false",
+        "powered": "false"
+      }
+    },
+    "white_banner": {
+      "caras": 18,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "rotation": "0"
+      }
+    },
+    "stone_brick_wall": {
+      "caras": 16,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "up": "true",
+        "north": "none",
+        "east": "low",
+        "south": "none",
+        "west": "low",
+        "waterlogged": "false"
+      }
+    },
+    "oak_fence": {
+      "caras": 26,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "true",
+        "waterlogged": "false"
+      }
+    },
+    "glass": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": null
+    },
+    "chest": {
+      "caras": 18,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "facing": "north",
+        "type": "single",
+        "waterlogged": "false"
+      }
+    },
+    "water": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "level": "0"
+      }
+    },
+    "lava": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "level": "0"
+      }
+    },
+    "redstone_wire": {
+      "caras": 4,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "east": "none",
+        "north": "none",
+        "south": "none",
+        "west": "none",
+        "power": "0"
+      }
+    },
+    "spruce_leaves": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "oak_log": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "axis": "y"
+      }
+    },
+    "oak_button": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "face": "floor",
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    "rail": {
+      "caras": 2,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "shape": "ascending_east",
+        "waterlogged": "false"
+      }
+    },
+    "oak_sign": {
+      "caras": 11,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "rotation": "0",
+        "waterlogged": "false"
+      }
+    },
+    "redstone_lamp": {
+      "caras": 6,
+      "reserva": false,
+      "textura_ausente": 0,
+      "miniatura": true,
+      "propiedades": {
+        "lit": "false"
+      }
+    }
+  }
+}

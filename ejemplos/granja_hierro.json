@@ -1,0 +1,704 @@
+{
+  "format": "imagiplace-design",
+  "version": 2,
+  "name": "Hierro · cámara de tres camas",
+  "size": [
+    15,
+    12,
+    15
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        4,
+        0,
+        1
+      ],
+      "to": [
+        10,
+        0,
+        7
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        1,
+        1
+      ],
+      "to": [
+        4,
+        5,
+        7
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        1,
+        1
+      ],
+      "to": [
+        10,
+        5,
+        7
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        1,
+        1
+      ],
+      "to": [
+        9,
+        3,
+        1
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        3,
+        7
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        3,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        1,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        3,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        1,
+        2
+      ],
+      "to": [
+        9,
+        3,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:oak_trapdoor",
+      "properties": {
+        "open": "true",
+        "facing": "south",
+        "half": "bottom"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        2,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:oak_trapdoor",
+      "properties": {
+        "open": "false",
+        "facing": "south",
+        "half": "top"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        3,
+        4
+      ],
+      "to": [
+        9,
+        3,
+        6
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        3,
+        2
+      ],
+      "to": [
+        7,
+        3,
+        3
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        6,
+        1,
+        5
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "foot"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        6,
+        1,
+        6
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "head"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        5
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "foot"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        6
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "head"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        8,
+        1,
+        5
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "foot"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        8,
+        1,
+        6
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:red_bed",
+      "properties": {
+        "facing": "south",
+        "part": "head"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        2,
+        5,
+        2
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        2,
+        5,
+        12
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        12,
+        5,
+        2
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        5,
+        0,
+        12
+      ],
+      "to": [
+        11,
+        0,
+        14
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "set",
+      "at": [
+        11,
+        0,
+        11
+      ],
+      "phase": "Refugio",
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        6,
+        2
+      ],
+      "to": [
+        12,
+        6,
+        9
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        7,
+        2
+      ],
+      "to": [
+        2,
+        9,
+        12
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        7,
+        2
+      ],
+      "to": [
+        12,
+        9,
+        12
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        7,
+        2
+      ],
+      "to": [
+        11,
+        8,
+        2
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        4,
+        12
+      ],
+      "to": [
+        11,
+        9,
+        12
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        7,
+        3
+      ],
+      "to": [
+        11,
+        7,
+        3
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:water",
+      "properties": {
+        "level": "0"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        4,
+        10
+      ],
+      "to": [
+        2,
+        6,
+        12
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        4,
+        10
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "phase": "Plataforma",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        4,
+        9
+      ],
+      "to": [
+        11,
+        5,
+        9
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        4,
+        10
+      ],
+      "to": [
+        10,
+        4,
+        11
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:hopper",
+      "properties": {
+        "facing": "east"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        11,
+        4,
+        11
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:hopper",
+      "properties": {
+        "facing": "north"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        1,
+        10
+      ],
+      "to": [
+        11,
+        4,
+        10
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:hopper",
+      "properties": {
+        "facing": "down"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        11,
+        0,
+        10
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:chest",
+      "properties": {
+        "facing": "south",
+        "type": "single"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        5,
+        10
+      ],
+      "to": [
+        11,
+        5,
+        11
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:campfire",
+      "properties": {
+        "lit": "true"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        6,
+        10
+      ],
+      "to": [
+        11,
+        6,
+        10
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:oak_wall_sign",
+      "properties": {
+        "facing": "south"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        6,
+        11
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "phase": "Recogida",
+      "block": "minecraft:oak_wall_sign",
+      "properties": {
+        "facing": "north"
+      }
+    }
+  ],
+  "farm": {
+    "edition": "java",
+    "version": "26.4",
+    "entities": [
+      {
+        "id": "aldeano6",
+        "type": "villager",
+        "pos": [
+          6.5,
+          1,
+          4.5
+        ],
+        "yaw": 0,
+        "note": "Deja libre el paso a la cama."
+      },
+      {
+        "id": "aldeano7",
+        "type": "villager",
+        "pos": [
+          7.5,
+          1,
+          4.5
+        ],
+        "yaw": 0,
+        "note": "Deja libre el paso a la cama."
+      },
+      {
+        "id": "aldeano8",
+        "type": "villager",
+        "pos": [
+          8.5,
+          1,
+          4.5
+        ],
+        "yaw": 0,
+        "note": "Deja libre el paso a la cama."
+      },
+      {
+        "id": "vigia",
+        "type": "zombie",
+        "pos": [
+          7.5,
+          1,
+          2.5
+        ],
+        "yaw": 0,
+        "note": "Transporta al final, bajo techo. Ponle una etiqueta y comprueba la línea de visión."
+      },
+      {
+        "id": "puesto",
+        "type": "afk",
+        "pos": [
+          7.5,
+          1,
+          13.5
+        ],
+        "yaw": 180,
+        "note": "Punto de observación junto al almacén. Verifica la distancia de simulación."
+      }
+    ],
+    "steps": [
+      "Monta primero el almacén y las tolvas. Lanza objetos de prueba y comprueba que lleguen al cofre desde cada extremo.",
+      "Cierra el refugio después de llevar tres aldeanos a las camas. Comprueba que todos duerman antes de exponerlos al zombi.",
+      "Introduce al zombi con etiqueta y protegido del sol. Usa la trampilla superior para interrumpir la visión durante el descanso. Verifica separación y seguridad antes de abrirla.",
+      "Coloca las hogueras y sujeta los carteles a las dos paredes enfrentadas de la zanja de dos bloques. Vierte las nueve fuentes del norte. Revisa el arrastre y la entrada a la zanja en una copia creativa.",
+      "Comprueba las superficies cercanas, la altura libre y el borde de la zanja. Ajusta el canal al ancho del gólem si se atasca. Prueba varios ciclos de día y noche antes de construir en supervivencia."
+    ],
+    "conditions": [
+      "Prototipo geométrico para Java 26.4 en dificultad que permita zombis. Sin certificación de producción.",
+      "Se presupone una ubicación aislada y con otras superficies de aparición deshabilitadas. Hace falta descanso reciente, percepción de la amenaza y ausencia de gólems detectados recientemente. Revisa la posición de cada aldeano.",
+      "La línea de visión, la aparición, la separación de gólems y el transporte real requieren prueba en el juego."
+    ]
+  }
+}

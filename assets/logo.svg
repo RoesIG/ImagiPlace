@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">ImagiPlace — Cubo interior</title>
+  
+  <defs>
+    <linearGradient id="imagi-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <path fill="#20bfa9" d="M28 78 128 30 228 78 228 178 128 226 28 178Z"/>
+  <path fill="#000" opacity=".47" d="M34 82 128 37 128 128 34 174Z"/>
+  <path fill="#000" opacity=".12" d="M128 37 222 82 222 174 128 128Z"/>
+  <path fill="#000" opacity=".65" d="M34 174 128 128 222 174 128 219Z"/>
+  <path d="M28 78 128 30 228 78 228 178 128 226 28 178Z" fill="none" stroke="url(#imagi-edge)" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#f4f8f7" fill="none" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M14 47V14H47 M209 14H242V47 M242 209V242H209 M47 242H14V209"/>
+  </g>
+</svg>

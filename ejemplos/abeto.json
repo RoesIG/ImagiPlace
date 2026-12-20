@@ -1,0 +1,310 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Abeto iluminado",
+  "size": [
+    15,
+    20,
+    15
+  ],
+  "operations": [
+    {
+      "op": "shape",
+      "shape": "pyramid",
+      "at": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        15,
+        5,
+        15
+      ],
+      "block": "minecraft:spruce_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true"
+      }
+    },
+    {
+      "op": "shape",
+      "shape": "pyramid",
+      "at": [
+        1,
+        6,
+        1
+      ],
+      "size": [
+        13,
+        5,
+        13
+      ],
+      "block": "minecraft:spruce_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true"
+      }
+    },
+    {
+      "op": "shape",
+      "shape": "pyramid",
+      "at": [
+        2,
+        9,
+        2
+      ],
+      "size": [
+        11,
+        5,
+        11
+      ],
+      "block": "minecraft:spruce_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true"
+      }
+    },
+    {
+      "op": "shape",
+      "shape": "pyramid",
+      "at": [
+        3,
+        12,
+        3
+      ],
+      "size": [
+        9,
+        5,
+        9
+      ],
+      "block": "minecraft:spruce_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true"
+      }
+    },
+    {
+      "op": "shape",
+      "shape": "pyramid",
+      "at": [
+        4,
+        15,
+        4
+      ],
+      "size": [
+        7,
+        5,
+        7
+      ],
+      "block": "minecraft:spruce_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true"
+      }
+    },
+    {
+      "op": "line",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        7,
+        17,
+        7
+      ],
+      "block": "minecraft:spruce_log"
+    },
+    {
+      "op": "set",
+      "at": [
+        0,
+        3,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        14,
+        3,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        3,
+        0
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        3,
+        14
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        1,
+        6,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        13,
+        6,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        6,
+        1
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        6,
+        13
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        9,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        12,
+        9,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        9,
+        2
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        9,
+        12
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        3,
+        12,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        11,
+        12,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        12,
+        3
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        12,
+        11
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        15,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        10,
+        15,
+        7
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        15,
+        4
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        15,
+        10
+      ],
+      "block": "minecraft:shroomlight"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        19,
+        7
+      ],
+      "block": "minecraft:glowstone"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+IMAGIPLACE 1.1   /   ARQUITECTURA
+Diseña para Minecraft Java 26.4. Devuelve un solo objeto JSON completo en un archivo .json o un bloque json limpio. Sin explicaciones, comentarios, comas finales, código, campos adicionales ni puntos suspensivos. Si tienes herramientas, comprueba y simula el resultado antes de entregarlo. No declares que lo probaste si no lo hiciste.
+
+Contrato
+Usa format "imagiplace-design", version 2 numérica, name de 1 a 240 caracteres, size [ancho,alto,largo] y operations no vacío. Crea un diseño independiente.
+Coordenadas locales [x,y,z] enteras desde [0,0,0] hasta size menos uno en cada eje. Desde arriba, norte −Z, este +X, sur +Z, oeste −X. Y crece hacia arriba. El origen de Minecraft se suma solo al exportar. Una puerta que mira al norte tiene la fachada en el lado de Z menor.
+
+Operaciones en orden
+set coloca un bloque en at. line traza entre from y to. fill rellena la caja entre from y to. erase vacía esa caja sin block ni properties. Ambos extremos cuentan. shape usa at como esquina mínima, size local y shape. En todo salvo erase, block es el ID exacto minecraft:… y properties es un objeto opcional con valores de catálogo en cadenas.
+Formas válidas: box, circle, ring, cylinder, sphere, dome, pyramid, arch. Usa altura 1 para discos y anillos planos. hollow es booleano y conserva la superficie. thickness es un entero positivo para ring. No cambies los nombres de campos.
+En v1, los bloques sin propiedades explícitas conservan los valores implícitos de 0.9.8. Para controlar una propiedad como waterlogged, declárala cuando el catálogo lo permita.
+Límites: 32 MiB de texto, 12 millones de celdas de diseño, 50 000 operaciones expandidas, 2 millones por caja, 1 millón por forma, 24 millones de posiciones contando repeticiones. Trabaja por módulos para obras grandes.
+
+Comprobación final
+Primero cimientos y volúmenes, luego huecos y por último detalles. La última escritura gana. Deja dos bloques libres para pasar, comprueba todos los pisos, apoyos, accesos, simetría y techo. En minecraft:quartz_stairs usa facing "north" para subir al norte. "up" es inválido. Usa half "bottom" o "top". Si necesitas niveles y módulos repetidos, solicita el modo avanzado.
+Ejemplo v1 con las cinco operaciones
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Puerta al norte",
+  "size": [
+    9,
+    7,
+    5
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        0,
+        4
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        7,
+        5,
+        2
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "erase",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "op": "shape",
+      "shape": "arch",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "size": [
+        7,
+        5,
+        1
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "line",
+      "from": [
+        1,
+        6,
+        1
+      ],
+      "to": [
+        7,
+        6,
+        1
+      ],
+      "block": "minecraft:quartz_slab",
+      "properties": {
+        "type": "bottom"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        5,
+        0
+      ],
+      "block": "minecraft:sea_lantern"
+    }
+  ]
+}
+
+Versión 2
+La extensión opcional farm se describe en el manual de Granjas. Un parche exclusivo de referencias admite operations vacío y exige contextId. Si no cambias referencias omite farm.
+Admite la sintaxis v1 usando version 2. Añade components opcional, lista de hasta 256 objetos con id (letra ASCII inicial, luego letras, dígitos, _ o -, máximo 48), size y operations. El origen de cada componente es su mínimo local. Una instancia {"op":"use","component":"pilar","at":[0,0,0],"turn":1,"mirror":"x","count":2,"step":[6,0,0],"phase":"Galería"} refleja primero en el eje local x o z, gira 0–3 cuartos horarios desde arriba (norte pasa al este), y ancla la caja resultante en at del padre. Los giros impares intercambian ancho y largo. Cada copia suma step en el padre, incluso si es negativo. count 1–1024, step obligatorio para repetir. Sin ciclos ni expresiones. Máximo 16 niveles y 100 000 visitas a operaciones durante la expansión. phase opcional en cualquier operación v2, etiqueta de hasta 80 caracteres, no cambia el orden. No declares módulos incompletos. Prueba cada módulo aislado antes de unirlos.
+
+Geometría y estados
+Las formas se muestrean en centros de celda. circle y cylinder extruyen una elipse en XZ. ring quita el centro, sphere admite tamaños distintos, dome parte del ecuador y pyramid reduce la sección hacia arriba. arch ocupa XY y se extruye en Z. hollow detecta al menos un vecino axial exterior. Planifica pasos de escalera de una subida por avance y altura libre. Revisa apoyos de balcones, descansillos y ventanas tras abrir huecos.
+Usa solo propiedades que figuren en catalogo.json para ese ID. Troncos con axis x/y/z. Las losas usan type, las escaleras half. Coloca ambas mitades lower y upper de puertas con orientación y bisagra coherentes. En camas coloca head una posición desde foot hacia facing. Para cofres dobles coordina left y right. Verifica conexiones de muros y vallas tras normalizar, en especial junto a límites. Las hojas decorativas de abeto aceptan persistent "true" y distance "7". Comprueba la orientación de palancas, carteles y estandartes. Las advertencias de soporte son heurísticas. La vista previa no simula corriente, entidades ni flujo de agua.
+Ejemplo modular completo
+{
+  "format": "imagiplace-design",
+  "version": 2,
+  "name": "Acueducto modular",
+  "size": [
+    35,
+    11,
+    7
+  ],
+  "components": [
+    {
+      "id": "pilar",
+      "size": [
+        3,
+        9,
+        5
+      ],
+      "operations": [
+        {
+          "op": "fill",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            4
+          ],
+          "block": "minecraft:deepslate_bricks"
+        },
+        {
+          "op": "fill",
+          "from": [
+            1,
+            2,
+            1
+          ],
+          "to": [
+            1,
+            7,
+            3
+          ],
+          "block": "minecraft:quartz_pillar",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        {
+          "op": "fill",
+          "from": [
+            0,
+            8,
+            0
+          ],
+          "to": [
+            2,
+            8,
+            4
+          ],
+          "block": "minecraft:quartz_block"
+        },
+        {
+          "op": "set",
+          "at": [
+            1,
+            7,
+            0
+          ],
+          "block": "minecraft:quartz_stairs",
+          "properties": {
+            "facing": "south",
+            "half": "top"
+          }
+        },
+        {
+          "op": "set",
+          "at": [
+            1,
+            7,
+            4
+          ],
+          "block": "minecraft:quartz_stairs",
+          "properties": {
+            "facing": "north",
+            "half": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arco",
+      "size": [
+        7,
+        8,
+        3
+      ],
+      "operations": [
+        {
+          "op": "shape",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            7,
+            8,
+            3
+          ],
+          "shape": "arch",
+          "block": "minecraft:stone_bricks"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "use",
+      "component": "arco",
+      "at": [
+        2,
+        1,
+        2
+      ],
+      "count": 4,
+      "step": [
+        8,
+        0,
+        0
+      ],
+      "phase": "Arcos"
+    },
+    {
+      "op": "use",
+      "component": "pilar",
+      "at": [
+        0,
+        0,
+        1
+      ],
+      "count": 5,
+      "step": [
+        8,
+        0,
+        0
+      ],
+      "phase": "Pilares"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        9,
+        0
+      ],
+      "to": [
+        34,
+        9,
+        6
+      ],
+      "block": "minecraft:stone_bricks",
+      "phase": "Canal"
+    },
+    {
+      "op": "line",
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        34,
+        10,
+        0
+      ],
+      "block": "minecraft:stone_brick_wall",
+      "phase": "Pretil"
+    },
+    {
+      "op": "line",
+      "from": [
+        0,
+        10,
+        6
+      ],
+      "to": [
+        34,
+        10,
+        6
+      ],
+      "block": "minecraft:stone_brick_wall",
+      "phase": "Pretil"
+    }
+  ]
+}

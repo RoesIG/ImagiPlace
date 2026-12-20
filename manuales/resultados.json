@@ -1,0 +1,258 @@
+{
+  "abeto.json": {
+    "size": [
+      15,
+      20,
+      15
+    ],
+    "total": 1332,
+    "ops": 27,
+    "materiales": {
+      "minecraft:spruce_leaves": 1293,
+      "minecraft:spruce_log": 18,
+      "minecraft:shroomlight": 20,
+      "minecraft:glowstone": 1
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "acueducto.json": {
+    "size": [
+      35,
+      11,
+      7
+    ],
+    "total": 868,
+    "ops": 32,
+    "materiales": {
+      "minecraft:stone_bricks": 473,
+      "minecraft:deepslate_bricks": 150,
+      "minecraft:quartz_pillar": 90,
+      "minecraft:quartz_block": 75,
+      "minecraft:quartz_stairs": 10,
+      "minecraft:stone_brick_wall": 70
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "arquitectura_096_1.json": {
+    "size": [
+      25,
+      17,
+      9
+    ],
+    "total": 1422,
+    "ops": 49,
+    "materiales": {
+      "minecraft:stone_bricks": 1109,
+      "minecraft:quartz_pillar": 64,
+      "minecraft:chiseled_quartz_block": 24,
+      "minecraft:quartz_block": 70,
+      "minecraft:quartz_stairs": 46,
+      "minecraft:dark_oak_planks": 105,
+      "minecraft:lantern": 4
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "arquitectura_096_2.json": {
+    "size": [
+      23,
+      20,
+      23
+    ],
+    "total": 1874,
+    "ops": 34,
+    "materiales": {
+      "minecraft:stone_bricks": 441,
+      "minecraft:quartz_block": 726,
+      "minecraft:smooth_quartz": 289,
+      "minecraft:chiseled_quartz_block": 72,
+      "minecraft:quartz_pillar": 56,
+      "minecraft:quartz_stairs": 64,
+      "minecraft:copper_block": 226
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "arquitectura_096_3.json": {
+    "size": [
+      25,
+      23,
+      25
+    ],
+    "total": 902,
+    "ops": 11,
+    "materiales": {
+      "minecraft:oak_log": 67,
+      "minecraft:oak_leaves": 835
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "arquitectura_096_4.json": {
+    "size": [
+      21,
+      19,
+      17
+    ],
+    "total": 1200,
+    "ops": 51,
+    "materiales": {
+      "minecraft:stone_bricks": 285,
+      "minecraft:quartz_block": 337,
+      "minecraft:dark_oak_log": 72,
+      "minecraft:glass": 24,
+      "minecraft:quartz_slab": 16,
+      "minecraft:quartz_pillar": 8,
+      "minecraft:dark_oak_planks": 237,
+      "minecraft:dark_oak_stairs": 204,
+      "minecraft:dark_oak_slab": 17
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "canal.json": {
+    "size": [
+      13,
+      6,
+      9
+    ],
+    "total": 200,
+    "ops": 17,
+    "materiales": {
+      "minecraft:polished_andesite": 116,
+      "minecraft:stone_bricks": 36,
+      "minecraft:glass": 33,
+      "minecraft:water": 5,
+      "minecraft:hopper": 2,
+      "minecraft:chest": 1,
+      "minecraft:rail": 6,
+      "minecraft:soul_sand": 1
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "cupula.json": {
+    "size": [
+      21,
+      12,
+      21
+    ],
+    "total": 1086,
+    "ops": 3,
+    "materiales": {
+      "minecraft:quartz_block": 248,
+      "minecraft:light_blue_stained_glass": 829,
+      "minecraft:gold_block": 9
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "escalera.json": {
+    "size": [
+      11,
+      9,
+      11
+    ],
+    "total": 59,
+    "ops": 17,
+    "materiales": {
+      "minecraft:quartz_stairs": 48,
+      "minecraft:quartz_block": 11
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "granja_hierro.json": {
+    "size": [
+      15,
+      12,
+      15
+    ],
+    "total": 569,
+    "ops": 41,
+    "materiales": {
+      "minecraft:stone_bricks": 216,
+      "minecraft:glass": 256,
+      "minecraft:oak_trapdoor": 2,
+      "minecraft:red_bed": 6,
+      "minecraft:polished_andesite": 22,
+      "minecraft:water": 9,
+      "minecraft:hopper": 21,
+      "minecraft:chest": 1,
+      "minecraft:campfire": 18,
+      "minecraft:oak_wall_sign": 18
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "muralla.json": {
+    "size": [
+      24,
+      12,
+      12
+    ],
+    "total": 688,
+    "ops": 9,
+    "materiales": {
+      "minecraft:stone_bricks": 628,
+      "minecraft:stone_brick_stairs": 36,
+      "minecraft:stone_brick_wall": 24
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles.",
+      "8 detalles sobrescritos. Revisa el orden de las operaciones."
+    ]
+  },
+  "prueba_motor_02.json": {
+    "size": [
+      16,
+      8,
+      10
+    ],
+    "total": 188,
+    "ops": 16,
+    "materiales": {
+      "minecraft:stone_bricks": 161,
+      "minecraft:red_wall_banner": 1,
+      "minecraft:blue_banner": 1,
+      "minecraft:stone_brick_stairs": 8,
+      "minecraft:cobblestone_wall": 5,
+      "minecraft:oak_fence": 5,
+      "minecraft:red_stained_glass_pane": 5,
+      "minecraft:chest": 2
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  },
+  "puerta.json": {
+    "size": [
+      9,
+      7,
+      5
+    ],
+    "total": 89,
+    "ops": 6,
+    "materiales": {
+      "minecraft:stone_bricks": 55,
+      "minecraft:quartz_block": 26,
+      "minecraft:quartz_slab": 7,
+      "minecraft:sea_lantern": 1
+    },
+    "avisos": [
+      "No se detectaron problemas en las comprobaciones disponibles."
+    ]
+  }
+}

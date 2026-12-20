@@ -1,0 +1,303 @@
+{
+  "format": "imagiplace-design",
+  "version": 2,
+  "name": "Canal de recogida",
+  "size": [
+    13,
+    6,
+    9
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        8
+      ],
+      "phase": "Canal",
+      "block": "minecraft:polished_andesite"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        1,
+        5
+      ],
+      "phase": "Canal",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        1,
+        2,
+        5
+      ],
+      "phase": "Canal",
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        10,
+        2,
+        2
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        2,
+        5
+      ],
+      "to": [
+        10,
+        2,
+        5
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        2,
+        3
+      ],
+      "to": [
+        2,
+        2,
+        4
+      ],
+      "phase": "Canal",
+      "block": "minecraft:water",
+      "properties": {
+        "level": "0"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        1,
+        3
+      ],
+      "to": [
+        9,
+        1,
+        4
+      ],
+      "phase": "Canal",
+      "block": "minecraft:hopper",
+      "properties": {
+        "facing": "south"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        9,
+        1,
+        5
+      ],
+      "phase": "Canal",
+      "block": "minecraft:chest",
+      "properties": {
+        "facing": "south"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        1,
+        3
+      ],
+      "to": [
+        10,
+        1,
+        4
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "set",
+      "at": [
+        9,
+        1,
+        2
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        7
+      ],
+      "to": [
+        7,
+        1,
+        7
+      ],
+      "phase": "Canal",
+      "block": "minecraft:rail",
+      "properties": {
+        "shape": "east_west"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        11,
+        0,
+        1
+      ],
+      "phase": "Canal",
+      "block": "minecraft:soul_sand"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        1,
+        1
+      ],
+      "to": [
+        11,
+        3,
+        1
+      ],
+      "phase": "Canal",
+      "block": "minecraft:water",
+      "properties": {
+        "level": "0"
+      }
+    },
+    {
+      "op": "fill",
+      "from": [
+        10,
+        1,
+        1
+      ],
+      "to": [
+        10,
+        3,
+        1
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        12,
+        1,
+        1
+      ],
+      "to": [
+        12,
+        3,
+        1
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        1,
+        0
+      ],
+      "to": [
+        11,
+        3,
+        0
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        1,
+        2
+      ],
+      "to": [
+        11,
+        3,
+        2
+      ],
+      "phase": "Canal",
+      "block": "minecraft:glass"
+    }
+  ],
+  "farm": {
+    "edition": "java",
+    "version": "26.4",
+    "entities": [
+      {
+        "id": "cart",
+        "type": "hopper_minecart",
+        "pos": [
+          4.25,
+          1.1,
+          7.5
+        ],
+        "yaw": 270,
+        "note": "Referencia sobre el raíl de servicio."
+      },
+      {
+        "id": "ave",
+        "type": "chicken",
+        "pos": [
+          0.5,
+          1,
+          3.5
+        ],
+        "yaw": 270,
+        "note": "Referencia para comparar la altura del borde."
+      }
+    ],
+    "steps": [
+      "Coloca las tolvas orientadas al sur y mantén libre el acceso al cofre desde el sur.",
+      "Vierte las dos fuentes al oeste y comprueba el arrastre sobre las tolvas con un objeto.",
+      "Llena la columna de prueba con fuentes sobre arena de almas. Coloca las referencias por separado."
+    ],
+    "conditions": [
+      "Java 26.4. Canal y columna de demostración independientes. El raíl no contiene automatización."
+    ]
+  }
+}

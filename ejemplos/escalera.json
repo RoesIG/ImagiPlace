@@ -1,0 +1,88 @@
+{
+  "format": "imagiplace-design",
+  "version": 2,
+  "name": "Escalera doble",
+  "size": [
+    11,
+    9,
+    11
+  ],
+  "components": [
+    {
+      "id": "peldano",
+      "size": [
+        3,
+        1,
+        1
+      ],
+      "operations": [
+        {
+          "op": "line",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            2,
+            0,
+            0
+          ],
+          "block": "minecraft:quartz_stairs",
+          "properties": {
+            "facing": "north",
+            "half": "bottom",
+            "shape": "straight"
+          }
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op": "use",
+      "component": "peldano",
+      "at": [
+        0,
+        0,
+        8
+      ],
+      "step": [
+        0,
+        1,
+        -1
+      ],
+      "count": 8
+    },
+    {
+      "op": "use",
+      "component": "peldano",
+      "at": [
+        8,
+        0,
+        8
+      ],
+      "step": [
+        0,
+        1,
+        -1
+      ],
+      "count": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "line",
+      "from": [
+        0,
+        7,
+        0
+      ],
+      "to": [
+        10,
+        7,
+        0
+      ],
+      "block": "minecraft:quartz_block"
+    }
+  ]
+}

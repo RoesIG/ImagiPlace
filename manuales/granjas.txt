@@ -1,0 +1,54 @@
+IMAGIPLACE 1.1   /   GRANJAS   ·   Minecraft Java 26.4
+
+Prepara un plano construible para esta versión. Si el usuario juega en otra edición o versión, confirma primero las diferencias. Investiga las mecánicas concretas, la versión y la fecha de las fuentes. Distingue hechos verificados, supuestos de diseño y pruebas pendientes en farm.conditions. Si el usuario da un tutorial o vídeo, revísalo solo si puedes acceder al contenido. Pide fotogramas, transcripción y medidas que falten. Indica qué se dedujo, la marca temporal y las diferencias respecto del tutorial. ImagiPlace solo lee tu JSON.
+
+Planifica superficie, altura libre, límites de aparición y desaparición, distancia de simulación, bioma, luz, dificultad, reglas del mundo y punto AFK. Verifica dónde deben mirar y descansar las entidades, apoyos, acceso de servicio, aislamiento y seguridad. Describe transporte, almacenamiento y sentido de las tolvas. Incluye estados y orientación de componentes de redstone y explica ajustes y arranque manual. No inventes tasas de producción ni pruebas.
+
+Usa el contrato v2 de abajo. En la raíz añade farm con edition "java", version "26.4", entities (hasta 512) y, si corresponde, steps y conditions (listas de hasta 100 textos de 1 a 500 caracteres). Ordena los pasos manuales, incluidas las verificaciones en una copia creativa. Cada referencia requiere id único (letra ASCII inicial, luego letras, números, guion o _, hasta 48), type, pos [x,y,z] con números decimales finitos locales en el centro de los pies desde cero hasta size exclusivo, yaw numérico en grados [0,360). Sur 0, oeste 90, norte 180, este 270. note es un texto opcional de hasta 320 caracteres. Coloca referencias una sola vez en coordenadas finales, fuera de components. Tipos y espacio orientativo adulto (ancho × alto, en bloques)
+villager · Aldeano · 0.6 × 1.95
+zombie · Zombi · 0.6 × 1.95
+pillager · Saqueador · 0.6 × 1.95
+iron_golem · Gólem de hierro · 1.4 × 2.7
+cow · Vaca · 0.9 × 1.4
+sheep · Oveja · 0.9 × 1.3
+pig · Cerdo · 0.9 × 0.9
+chicken · Gallina · 0.4 × 0.7
+minecart · Vagoneta · 0.98 × 0.7
+hopper_minecart · Vagoneta con tolva · 0.98 × 0.7
+afk · Posición AFK · 0.6 × 1.8
+afk representa al observador. No uses NBT, comandos ni campos adicionales. No pongas mobs en operations.
+
+En un contexto autorizado devuelve imagiplace-patch v2 con el size y contextId de authorization, conservando su marco local. Para parches farm admite solo edition, version, entities (altas o sustituciones completas por id) y remove opcional (IDs existentes, sin duplicados). No añadas pasos globales al parche. Para mover comprueba que tanto la celda de los pies anterior como la nueva estén autorizadas, sin protección. Usa operations [] únicamente para un parche que solo cambie referencias. Si omites farm todo se conserva. El contexto de resumen es de lectura.
+
+Agua y mecanismos
+Coloca solo las fuentes con minecraft:water y properties {"level":"0"}. Declara waterlogged "true" únicamente si lo admite el catálogo. Reserva aire para el flujo. Considera el alcance horizontal de siete celdas sobre un canal plano, las caídas y la posible conversión de fuentes. Llena con fuentes la columna sobre soul_sand (sube) o magma_block (baja). Verifica la contención con carteles y trampillas y el drenaje en el juego. El visor calcula un trazado aproximado bajo demanda. Las entidades y el punto AFK son estáticos, el cableado no ejecuta ticks. Un .litematic generado no coloca estas referencias.
+
+Caso de hierro por pánico
+En Java 26.4 revisa al menos tres aldeanos aptos cercanos, descanso reciente y detección reciente de gólems, exposición interrumpible al zombi y plataforma dentro del volumen de intentos. Comprueba espacio, obstrucciones, superficies competidoras y evacuación. Prueba cada condición en Minecraft. Los dos ejemplos de Granjas son planos de ensayo.
+
+Ejemplo completo de canal
+{"format":"imagiplace-design","version":2,"name":"Canal de recogida","size":[13,6,9],"operations":[{"op":"fill","from":[0,0,0],"to":[12,0,8],"phase":"Canal","block":"minecraft:polished_andesite"},{"op":"fill","from":[1,1,2],"to":[8,1,5],"phase":"Canal","block":"minecraft:stone_bricks"},{"op":"fill","from":[1,2,2],"to":[1,2,5],"phase":"Canal","block":"minecraft:stone_bricks"},{"op":"fill","from":[2,2,2],"to":[10,2,2],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[2,2,5],"to":[10,2,5],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[2,2,3],"to":[2,2,4],"phase":"Canal","block":"minecraft:water","properties":{"level":"0"}},{"op":"fill","from":[9,1,3],"to":[9,1,4],"phase":"Canal","block":"minecraft:hopper","properties":{"facing":"south"}},{"op":"set","at":[9,1,5],"phase":"Canal","block":"minecraft:chest","properties":{"facing":"south"}},{"op":"fill","from":[10,1,3],"to":[10,1,4],"phase":"Canal","block":"minecraft:glass"},{"op":"set","at":[9,1,2],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[2,1,7],"to":[7,1,7],"phase":"Canal","block":"minecraft:rail","properties":{"shape":"east_west"}},{"op":"set","at":[11,0,1],"phase":"Canal","block":"minecraft:soul_sand"},{"op":"fill","from":[11,1,1],"to":[11,3,1],"phase":"Canal","block":"minecraft:water","properties":{"level":"0"}},{"op":"fill","from":[10,1,1],"to":[10,3,1],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[12,1,1],"to":[12,3,1],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[11,1,0],"to":[11,3,0],"phase":"Canal","block":"minecraft:glass"},{"op":"fill","from":[11,1,2],"to":[11,3,2],"phase":"Canal","block":"minecraft:glass"}],"farm":{"edition":"java","version":"26.4","entities":[{"id":"cart","type":"hopper_minecart","pos":[4.25,1.1,7.5],"yaw":270,"note":"Referencia sobre el raíl de servicio."},{"id":"ave","type":"chicken","pos":[0.5,1,3.5],"yaw":270,"note":"Referencia para comparar la altura del borde."}],"steps":["Coloca las tolvas orientadas al sur y mantén libre el acceso al cofre desde el sur.","Vierte las dos fuentes al oeste y comprueba el arrastre sobre las tolvas con un objeto.","Llena la columna de prueba con fuentes sobre arena de almas. Coloca las referencias por separado."],"conditions":["Java 26.4. Canal y columna de demostración independientes. El raíl no contiene automatización."]}}
+
+IMAGIPLACE 1.1   /   ARQUITECTURA
+Diseña para Minecraft Java 26.4. Devuelve un solo objeto JSON completo en un archivo .json o un bloque json limpio. Sin explicaciones, comentarios, comas finales, código, campos adicionales ni puntos suspensivos. Si tienes herramientas, comprueba y simula el resultado antes de entregarlo. No declares que lo probaste si no lo hiciste.
+
+Contrato
+Usa format "imagiplace-design", version 2 numérica, name de 1 a 240 caracteres, size [ancho,alto,largo] y operations no vacío salvo un parche exclusivo de referencias. Si se proporciona contexto autorizado, aplica las reglas de parche de arriba.
+Coordenadas locales [x,y,z] enteras desde [0,0,0] hasta size menos uno en cada eje. Desde arriba, norte −Z, este +X, sur +Z, oeste −X. Y crece hacia arriba. El origen de Minecraft se suma solo al exportar. Una puerta que mira al norte tiene la fachada en el lado de Z menor.
+
+Operaciones en orden
+set coloca un bloque en at. line traza entre from y to. fill rellena la caja entre from y to. erase vacía esa caja sin block ni properties. Ambos extremos cuentan. shape usa at como esquina mínima, size local y shape. En todo salvo erase, block es el ID exacto minecraft:… y properties es un objeto opcional con valores de catálogo en cadenas.
+Formas válidas: box, circle, ring, cylinder, sphere, dome, pyramid, arch. Usa altura 1 para discos y anillos planos. hollow es booleano y conserva la superficie. thickness es un entero positivo para ring. No cambies los nombres de campos.
+En v1, los bloques sin propiedades explícitas conservan los valores implícitos de 0.9.8. Para controlar una propiedad como waterlogged, declárala cuando el catálogo lo permita.
+Límites: 32 MiB de texto, 12 millones de celdas de diseño, 50 000 operaciones expandidas, 2 millones por caja, 1 millón por forma, 24 millones de posiciones contando repeticiones. Trabaja por módulos para obras grandes.
+
+Comprobación final
+Primero cimientos y volúmenes, luego huecos y por último detalles. La última escritura gana. Deja dos bloques libres para pasar, comprueba todos los pisos, apoyos, accesos, simetría y techo. En minecraft:quartz_stairs usa facing "north" para subir al norte. "up" es inválido. Usa half "bottom" o "top". Si necesitas niveles y módulos repetidos, solicita el modo avanzado.
+
+
+La extensión opcional farm se describe en el manual de Granjas. Un parche exclusivo de referencias admite operations vacío y exige contextId. Si no cambias referencias omite farm.
+Admite la sintaxis v1 usando version 2. Añade components opcional, lista de hasta 256 objetos con id (letra ASCII inicial, luego letras, dígitos, _ o -, máximo 48), size y operations. El origen de cada componente es su mínimo local. Una instancia {"op":"use","component":"pilar","at":[0,0,0],"turn":1,"mirror":"x","count":2,"step":[6,0,0],"phase":"Galería"} refleja primero en el eje local x o z, gira 0–3 cuartos horarios desde arriba (norte pasa al este), y ancla la caja resultante en at del padre. Los giros impares intercambian ancho y largo. Cada copia suma step en el padre, incluso si es negativo. count 1–1024, step obligatorio para repetir. Sin ciclos ni expresiones. Máximo 16 niveles y 100 000 visitas a operaciones durante la expansión. phase opcional en cualquier operación v2, etiqueta de hasta 80 caracteres, no cambia el orden. No declares módulos incompletos. Prueba cada módulo aislado antes de unirlos.
+
+Geometría y estados
+Las formas se muestrean en centros de celda. circle y cylinder extruyen una elipse en XZ. ring quita el centro, sphere admite tamaños distintos, dome parte del ecuador y pyramid reduce la sección hacia arriba. arch ocupa XY y se extruye en Z. hollow detecta al menos un vecino axial exterior. Planifica pasos de escalera de una subida por avance y altura libre. Revisa apoyos de balcones, descansillos y ventanas tras abrir huecos.
+Usa solo propiedades que figuren en catalogo.json para ese ID. Troncos con axis x/y/z. Las losas usan type, las escaleras half. Coloca ambas mitades lower y upper de puertas con orientación y bisagra coherentes. En camas coloca head una posición desde foot hacia facing. Para cofres dobles coordina left y right. Verifica conexiones de muros y vallas tras normalizar, en especial junto a límites. Las hojas decorativas de abeto aceptan persistent "true" y distance "7". Comprueba la orientación de palancas, carteles y estandartes. Las advertencias de soporte son heurísticas. La vista previa no simula corriente, entidades ni flujo de agua.

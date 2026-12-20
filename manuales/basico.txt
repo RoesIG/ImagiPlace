@@ -1,0 +1,110 @@
+IMAGIPLACE 1.1   /   CREACIÓN RÁPIDA
+Diseña para Minecraft Java 26.4. Devuelve un solo objeto JSON completo en un archivo .json o un bloque json limpio. Sin explicaciones, comentarios, comas finales, código, campos adicionales ni puntos suspensivos. Si tienes herramientas, comprueba y simula el resultado antes de entregarlo. No declares que lo probaste si no lo hiciste.
+
+Contrato
+Usa format "imagiplace-design", version 1 numérica, name de 1 a 240 caracteres, size [ancho,alto,largo] y operations no vacío. Crea un diseño independiente.
+Coordenadas locales [x,y,z] enteras desde [0,0,0] hasta size menos uno en cada eje. Desde arriba, norte −Z, este +X, sur +Z, oeste −X. Y crece hacia arriba. El origen de Minecraft se suma solo al exportar. Una puerta que mira al norte tiene la fachada en el lado de Z menor.
+
+Operaciones en orden
+set coloca un bloque en at. line traza entre from y to. fill rellena la caja entre from y to. erase vacía esa caja sin block ni properties. Ambos extremos cuentan. shape usa at como esquina mínima, size local y shape. En todo salvo erase, block es el ID exacto minecraft:… y properties es un objeto opcional con valores de catálogo en cadenas.
+Formas válidas: box, circle, ring, cylinder, sphere, dome, pyramid, arch. Usa altura 1 para discos y anillos planos. hollow es booleano y conserva la superficie. thickness es un entero positivo para ring. No cambies los nombres de campos.
+En v1, los bloques sin propiedades explícitas conservan los valores implícitos de 0.9.8. Para controlar una propiedad como waterlogged, declárala cuando el catálogo lo permita.
+Límites: 32 MiB de texto, 12 millones de celdas de diseño, 50 000 operaciones expandidas, 2 millones por caja, 1 millón por forma, 24 millones de posiciones contando repeticiones. Trabaja por módulos para obras grandes.
+
+Comprobación final
+Primero cimientos y volúmenes, luego huecos y por último detalles. La última escritura gana. Deja dos bloques libres para pasar, comprueba todos los pisos, apoyos, accesos, simetría y techo. En minecraft:quartz_stairs usa facing "north" para subir al norte. "up" es inválido. Usa half "bottom" o "top". Si necesitas niveles y módulos repetidos, solicita el modo avanzado.
+Ejemplo v1 con las cinco operaciones
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Puerta al norte",
+  "size": [
+    9,
+    7,
+    5
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        0,
+        4
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        7,
+        5,
+        2
+      ],
+      "block": "minecraft:quartz_block"
+    },
+    {
+      "op": "erase",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "op": "shape",
+      "shape": "arch",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "size": [
+        7,
+        5,
+        1
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "line",
+      "from": [
+        1,
+        6,
+        1
+      ],
+      "to": [
+        7,
+        6,
+        1
+      ],
+      "block": "minecraft:quartz_slab",
+      "properties": {
+        "type": "bottom"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        5,
+        0
+      ],
+      "block": "minecraft:sea_lantern"
+    }
+  ]
+}
