@@ -1,0 +1,6 @@
+legacy file bytes 72178
+OK two additive restores without replacement
+OK original bytes, grids, progress, links, protections, records, IDs
+OK atomic rollback on injected interruption
+OK unchanged Litematic original = same bytes
+OK workshop publication leaves origin intact and detects conflict

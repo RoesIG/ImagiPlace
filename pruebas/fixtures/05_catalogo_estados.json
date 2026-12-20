@@ -1,0 +1,153 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Muestra de modelos y orientación",
+  "size": [
+    12,
+    5,
+    8
+  ],
+  "operations": [
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        11,
+        0,
+        7
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "op": "set",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "east",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        3,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "west",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        6,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_slab",
+      "properties": {
+        "type": "bottom"
+      }
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        1
+      ],
+      "block": "minecraft:lever"
+    },
+    {
+      "op": "set",
+      "at": [
+        8,
+        1,
+        1
+      ],
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "set",
+      "at": [
+        9,
+        1,
+        1
+      ],
+      "block": "minecraft:oak_fence"
+    },
+    {
+      "op": "fill",
+      "from": [
+        1,
+        1,
+        4
+      ],
+      "to": [
+        3,
+        1,
+        4
+      ],
+      "block": "minecraft:cobblestone_wall"
+    },
+    {
+      "op": "set",
+      "at": [
+        5,
+        1,
+        4
+      ],
+      "block": "minecraft:chest"
+    },
+    {
+      "op": "set",
+      "at": [
+        7,
+        1,
+        4
+      ],
+      "block": "minecraft:white_banner"
+    }
+  ]
+}

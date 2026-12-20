@@ -1,0 +1,31 @@
+OK visor y grosor
+OK restaurar y ocultar respeta mundo y límites
+OK nombre localizado, origen y cantidad
+OK vista previa de construcción exacta con huecos y protección
+OK estados conservados y alcance sin desbordes
+OK deshacer agrupado
+OK pérdida de estado requiere aceptación y rango de una capa
+OK consentimiento
+OK cancelación sin cambios
+OK cerrado inicialmente
+OK apilado, no apilable, mundo negativo y sin capa de apoyo
+OK pendiente por marca
+OK pendiente por capa completada
+OK consulta sin alterar marcas
+OK avance mantiene panel y recuenta
+OK capa vacía
+OK registro aislado
+OK plan completo y resto
+OK arrastre y tamaño persistentes
+OK interruptor cierra
+OK recupera dimensiones
+OK botón de capa en 1280
+OK botón de capa en 1366
+OK botón de capa en 1600
+OK botón de capa en 1920
+OK colocar en 3D sin editar bloques
+OK selección en 3D
+OK mover sobre el visor
+OK invalidación del agua tras editar
+OK persistencia y visibilidad tras recarga
+OK sin excepciones []

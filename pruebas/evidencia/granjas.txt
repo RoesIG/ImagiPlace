@@ -1,0 +1,27 @@
+OK 10 escenarios de agua y límite
+OK hierro en Worker y 11 entradas rechazadas
+OK vista previa de referencias sin mutación
+OK importación y paneles opcionales
+OK modelos y miniaturas
+OK cancelación en el mismo turno
+OK agua derivada sin mutación
+OK colocación decimal y orientación
+OK giro, duplicado y eliminación
+OK deshacer referencia
+OK rehacer referencia
+OK mover sin afectar el total
+OK guía auxiliar con origen negativo
+OK guía de entidades
+OK cantidades sin entidades ni agua derivada
+OK IndexedDB, proyecto y respaldo
+OK extraer, reflejar, girar y editar pieza
+OK copia agrupada con bloques y deshacer
+OK contexto solo de la selección
+OK parche mixto, origen, destino, permisos exactos, borrados y protección
+OK previsualización de parche solo de referencias
+OK variante independiente y original intacto
+OK plan exclusivo de referencias sin bloques ficticios
+OK copia comprimida con guía y preferencias admitidas
+OK archivo .imagiplace con referencias
+OK Litematica solo bloques sin NBT de entidades
+OK sin errores no controlados []

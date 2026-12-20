@@ -1,0 +1,19 @@
+OK NBT negativo, multirregión y cruce de 64 bits [[26, 2, 2], [-20, -3, 1], 26, ['stone', 'quartz_block', 'dirt', 'cobblestone', 'stone', 'glass']]
+OK roundtrip multirregión a una región
+OK renombrado persistido
+OK resumen mínimo predeterminado
+OK sin geometría, alturas ni permiso
+OK consentimiento explícito de proyecto completo
+OK proyecto completo autorizado
+OK fallo de descarga sin conexión conserva el idioma anterior
+OK importación de es_es y búsqueda por inglés
+OK importación de custom y búsqueda por inglés
+OK compilador local si Worker está bloqueado
+OK menú con teclado
+OK tamaño mínimo sin captura
+OK minimizar
+OK informe local
+OK 10 retornos entre tres proyectos con sectores y bytes estables [2, 8640, 256]
+OK proyecto .imagiplace en copia independiente
+OK copia de la biblioteca al bloquear WebGL
+OK sin excepciones []

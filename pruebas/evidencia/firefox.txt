@@ -1,0 +1,9 @@
+Firefox 153.0
+warning [JavaScript Warning: "Failed to create WebGL context: WebGL creation failed: 
+* tryNativeGL ()
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)" {file: "fil
+{'motor': 'Rust / WASM', 'WebGL2': False, 'carga': False, 'texto': '⬡\nImagi\nPlace\n1.1\nEl navegador no pudo iniciar el visor 3D\n\nComprueba la aceleración por hardware y el diagnóstico gráfico del navegador. Vuelve a abrir este archivo cuando esté disponible WebGL 2.\n\nPuedes guardar una copia de la biblioteca visible desde este navegador y esta ruta para abrirla en otro equipo '}
+warning [JavaScript Warning: "Failed to create WebGL context: WebGL creation failed: 
+* tryNativeGL ()
+* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)" {file: "deb
+Descarga local de respaldo ImagiPlace_2026-12-20.imagiplace-backup

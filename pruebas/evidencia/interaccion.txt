@@ -1,0 +1,3 @@
+camara {"n": 51, "ms": [1144.9, 1300.2, 1329.4], "duracion": 59074, "fps": 0.88, "draws": 31512, "completos": 0, "error": 0}
+edicion {"n": 50, "ms": [7.4, 31.4, 156.9], "sectores": 1, "completos": 0, "guardar": [716, 300, 280], "error": 0}
+capas {"n": 20, "ms": [31.5, 340, 467.7], "completos": 0, "min": 551, "max": 1102, "error": 0}

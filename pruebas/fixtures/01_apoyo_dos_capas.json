@@ -1,0 +1,75 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Prueba de referencia inferior",
+  "size": [
+    7,
+    4,
+    6
+  ],
+  "operations": [
+    {
+      "op": "set",
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "block": "minecraft:glass"
+    },
+    {
+      "op": "set",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        2,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        3,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        1,
+        2
+      ],
+      "block": "minecraft:stone_bricks"
+    },
+    {
+      "op": "set",
+      "at": [
+        4,
+        2,
+        2
+      ],
+      "block": "minecraft:stone_bricks"
+    }
+  ]
+}

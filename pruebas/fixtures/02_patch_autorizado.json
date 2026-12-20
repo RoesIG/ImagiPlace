@@ -1,0 +1,21 @@
+{
+  "format": "imagiplace-patch",
+  "version": 1,
+  "name": "Prueba reemplazo autorizado",
+  "size": [
+    7,
+    4,
+    6
+  ],
+  "operations": [
+    {
+      "op": "set",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "block": "minecraft:quartz_block"
+    }
+  ]
+}

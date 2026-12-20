@@ -1,0 +1,6 @@
+OK misma URL conserva preferencias, controles, favoritos y paneles
+OK misma URL conserva huella, registro, variantes y marcas 1.0
+OK hierro, zanja doble y giro con motor JS
+OK agua hasta la zanja y visor técnico sin WASM
+OK recuperación de contexto con referencias y agua
+OK sin excepciones []

@@ -1,0 +1,101 @@
+"""Pointer and keyboard checks, secondary panels and editing operations."""
+from browser import *
+root=Path(__file__).resolve().parents[1]
+def check(q):
+ result=t.evaluate(q)
+ assert result,q
+ print("OK",q,flush=True)
+def wait():
+ t.wait_for_function('!meshRunning07&&meshReady07&&!stroke08&&!editing&&$("busy").hidden')
+ t.wait_for_timeout(150)
+def point(x,z,y=0):
+ return t.evaluate('p=>{const r=canvas.getBoundingClientRect(),[x,y]=projectPoint(p);return [x+r.x,y+r.y]}',[x+.5,y+.5,z+.5])
+def drag(x1,z1,x2,z2):
+ t.mouse.move(*point(x1,z1));t.mouse.down();t.mouse.move(*point(x2,z2),steps=8);t.mouse.up()
+ wait()
+with sync_playwright() as p:
+ b=start(p,os.getenv('MOTOR_NAVEGADOR','c'));t=page(b,root)
+ t.wait_for_function('window.__ready');t.set_default_timeout(10000)
+ errors=[];t.on('pageerror',lambda e:errors.append(e))
+ ev=t.evaluate
+ ev("""async()=>{const w=makeWorld([40,40,40]);w.palette.push(defaultState('minecraft:stone'));w.grid.fill(1,0,1600);
+ await createProject("Prueba de edición",w);setTool("place");activeBlock=defaultState("minecraft:quartz_block");viewPreset("top");dist=33;redraw=true}""")
+ wait()
+ ev("window.initial=Kernel.stats.full")
+ drag(6,10,10,10);check('world.total===1605&&history.length===1')
+ t.click('#undo');wait();check('world.total===1600')
+ t.click('#redo');wait();check('world.total===1605')
+ ev('setTool("erase")');drag(6,10,10,10);check('world.total===1600&&history.length===2')
+ ev('''()=>{rememberShape094(orientedShape094({...defaultShape094("circle"),size:[5,1,5]}));chooseShape094("circle",false)}''')
+ wait()
+ t.mouse.click(*point(8,12));wait()
+ t.mouse.click(*point(22,12));wait()
+ check('tool==="generator"&&world.total===1642')
+ drag(12,22,17,22);check('world.total>1663&&tool==="generator"')
+ check('Kernel.stats.incremental>0&&Kernel.stats.full===initial')
+ ev('window.shapetotal=world.total')
+ t.click('#undo');wait();check('world.total===1642');t.click('#redo');wait();check('world.total===shapetotal')
+ ev('()=>{setTool("place");activeBlock=defaultState("minecraft:stone")}')
+ t.mouse.click(*point(10,14),button="middle")
+ check('stackLabel100(stackInfo095("minecraft:stone",130))==="2 stacks + 2 sueltos"&&stackLabel100(stackInfo095("minecraft:oak_sign",16))==="1 stack"&&stackLabel100(stackInfo095("minecraft:red_bed",1))==="No apilable"&&stackLabel100(stackInfo095("minecraft:stone",1))==="1 suelto"')
+ check('activeBlock.Name==="minecraft:quartz_block"')
+ t.click('.tools [data-tool="select"]',button="right")
+ t.locator('#contextMenu093 button').filter(has_text='Región').click()
+ check('tool==="select"&&modeSelect08.value==="region"')
+ ev('setBlocks08(new Set([index(8,1,14),index(9,1,14)]))')
+ t.locator(".filter100 summary").click();t.check("#selectedOnly100")
+ check('materialCounts().size===1&&[...materialCounts().values()][0]===2')
+ t.uncheck("#selectedOnly100");t.locator(".filter100 summary").click()
+ t.click('#architect09');t.click('#move100')
+ t.fill('#anchor1000','12');t.fill('#anchor1001','4');t.click('#planMove100')
+ check('world.total===shapetotal&&!$("place100").hidden')
+ t.click('#place100');wait();check('world.total===shapetotal+2')
+ t.click('#undo');wait();check('world.total===shapetotal')
+ ev("""async()=>{
+ const p=await computeMask05(world,[[1,0,1],[10,0,2]],new Map([["minecraft:stone","minecraft:glass"]]));
+ window.oldSignature=fingerprint100(world);
+ p.kind="replace";startPreview05(p);
+ }""")
+ wait();check('massPreview05.count===20&&world.total===shapetotal')
+ t.click('#cancelMass05');wait();check('!massPreview05&&fingerprint100(world)===oldSignature')
+ ev("""async()=>{
+ const p=await computeMask05(world,[[1,0,1],[10,0,2]],new Map([["minecraft:stone","minecraft:glass"]]));
+ p.kind="replace";startPreview05(p)
+ }""")
+ wait();t.click('#confirmMass05');wait()
+ check('world.counts.get("minecraft:glass")===20&&world.total===shapetotal&&world.grid[index(0,0,1)]===1')
+ t.click('#undo');wait();check('fingerprint100(world)===oldSignature')
+ ev('''async()=>{world.protected=[{lo:[0,0,0],hi:[0,0,0]}];await applyChanges([[0,0]]);let p=await computeMask05(world,[[0,0,0],[39,0,39]],null);window.batch=[p.count,p.skipped];
+ massPreview05={...p,kind:"erase"};await commitMass05(massPreview05)}''')
+ wait();check('batch[0]===1599&&batch[1]===1&&world.grid[0]===1&&world.total===shapetotal-1599')
+ t.click('#undo');wait();check('world.total===shapetotal')
+ t.locator('#materials .mat-ledger095').first.click()
+ check('selectedMaterials.size===1')
+ t.locator('#materials .mat-ledger095').first.click()
+ check('selectedMaterials.size===0')
+ ev('''()=>{window.oldLeft=$("catalogPanel").offsetLeft;HTMLElement.prototype.setPointerCapture=function(){throw Error("capture unavailable")}}''')
+ r=t.locator('#catalogPanel .panel-heading').bounding_box()
+ t.mouse.move(r['x']+40,r['y']+12);t.mouse.down();t.mouse.move(r['x']-100,r['y']+30,steps=5);t.mouse.up()
+ check('$("catalogPanel").offsetLeft<oldLeft-90')
+ t.click('#settings09');t.click('#perfTab100');t.click('[data-performance=light]');t.click('#closeDialog')
+ check('View100.fps===30&&View100.scale===.85&&View100.fluids===false')
+ ev('''()=>{setMode('guide');changeLayer(2)}''');wait()
+ t.click('#nextLayer');wait()
+ check('!lastMesh07.full&&lastMesh07.sectors===9')
+ ev('''()=>{setMode("edit");getPref("layerControls").open=true;restorePanelMode();syncCuts100()}''')
+ t.fill('#clipx0','20');t.click('#cuts100 button');wait()
+ check('!View100.inside([5,0,2])&&View100.inside([23,0,2])&&world.total===shapetotal')
+ t.click('#showAll');wait();check('!View100.cuts&&world.total===shapetotal')
+ t.click('#contemplate094');t.keyboard.press('Escape');check('!contemplation094')
+ ev('''()=>{let names=Object.fromEntries(Object.entries(english095).filter(([k])=>k.startsWith("block.minecraft.")).slice(0,110));names["block.minecraft.stone"]="Piedra";storeLanguage095("es_es",names)}''')
+ check('label("minecraft:stone")==="Piedra"&&matches095("minecraft:stone","piedra")&&matches095("minecraft:stone","stone")')
+ ev('setLanguage095("en_us")')
+ check('label("minecraft:stone")==="Stone"')
+ t.click('#architect09');t.click('#resizeWorkspace09');t.fill('#dim0','26');t.click('#resizeApply09')
+ check('!$("resizeWarn100").hidden&&world.size[0]===40')
+ t.click('#resizeCommit100');check('project.active===0&&world.size[0]===40')
+ t.check('#resizeWarn100 input');t.click('#resizeCommit100');t.wait_for_function('project.active===1');wait()
+ check('project.variants[0].data.size[0]===40&&world.size[0]===26&&world.grid[0]===1&&world.total<shapetotal')
+ check("gl.getError()===0")
+ assert not errors,errors
+ b.close()

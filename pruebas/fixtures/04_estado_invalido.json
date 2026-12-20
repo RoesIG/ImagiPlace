@@ -1,0 +1,24 @@
+{
+  "format": "imagiplace-design",
+  "version": 1,
+  "name": "Prueba estado inválido",
+  "size": [
+    4,
+    4,
+    4
+  ],
+  "operations": [
+    {
+      "op": "set",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "block": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "not_a_direction"
+      }
+    }
+  ]
+}

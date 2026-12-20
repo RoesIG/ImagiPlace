@@ -1,0 +1,33 @@
+Browser 158.0.8127.0
+OK file:// wasm WebGL 2
+OK 55 assertions parser, transactions, transformations, limits []
+OK preview no orphan
+OK commit design
+OK Y0
+OK Y1 + pair
+OK architecture + north
+OK Ctrl+click guide add/remove
+OK individual progress
+OK pending exact
+OK material highlight only
+OK Ctrl+click edit
+OK right menu executes
+OK universal menu + Escape
+OK context zip and exact selection
+OK out of scope UI
+OK patch preview immutable
+OK patch variant + record
+OK isolated construction with actual support
+OK guide export is independent of support tint and isolated view
+OK isolated building export and local offset
+OK compare variants excludes unchanged base
+OK cancel NBT import in Worker, existing project preserved
+OK round trip NBT [[-23, -8, 11], 0]
+OK tab switch
+OK injected IDB interruption rolls back
+OK reload + retained progress
+OK WebGL loss and restore
+OK file:// js WebGL 2
+OK canonical cell parity 15
+OK 54 assertions parser, transactions, transformations, limits []
+OK no unhandled errors []
